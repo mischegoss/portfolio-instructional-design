@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manager Brief · Prompt Engineering Training</title>
+    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -392,7 +393,7 @@
 
     <div class="section lede">
       <div class="section-label">TLDR</div>
-      <p>Following the recent LLM migration, intent prediction began silently failing because many of our existing intent descriptions had been written assuming the previous ChatGPT model would fill in missing context. The new model interprets description language more literally. As a result, when descriptions were ambiguous, intent matching now fails more often, and those failures are surfacing as support tickets that have been sent to content, resulting in a lengthy resolution time.</p>
+      <p>Following the recent LLM migration, intent prediction began silently failing because many of our existing intent descriptions had been written assuming the previous ChatGPT model would fill in missing context. The new model interprets description language more literally. As a result, when descriptions are ambiguous, intent matching fails more often, and those failures are surfacing as support tickets that have been sent to content, resulting in a lengthy resolution time.</p>
       <p>This training gives your team a structured framework for writing intent descriptions that stay reliable across model changes and allow them to fix the tickets where the intent description is silently failing.</p>
     </div>
 
@@ -410,7 +411,7 @@
     <div class="section">
       <div class="section-label">What your team will take away</div>
       <h2>A framework for durable descriptions</h2>
-      <p>The training introduces a five-component framework to introduce the team to a structured prompt built to improve description matching.</p>
+      <p>The training introduces the team to a five-component framework: a structured prompt built to improve description matching.</p>
       <p>The team will leave with a working reference prompt they can adapt the next time they write or rewrite an intent description, as well as a basic understanding of how they can use prompt engineering for consistent results.</p>
       <p class="learn-lead">They will learn the following:</p>
       <ol class="numbered-list">
@@ -424,29 +425,29 @@
         <li>
           <span class="num">02</span>
           <div>
-            <div class="item-title">Constraint framing</div>
-            <div class="item-body">Defines what a good intent description optimizes for: specificity, coverage across phrasings, and non-overlap with neighboring intents.</div>
-          </div>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
             <div class="item-title">Staged logic</div>
             <div class="item-body">Validates that the required pieces &mdash; action, object, scope &mdash; are present before generating. Missing inputs trigger a question, not a guess.</div>
           </div>
         </li>
         <li>
-          <span class="num">04</span>
+          <span class="num">03</span>
           <div>
             <div class="item-title">Explicit rules</div>
             <div class="item-body">Spells out the sections the description must contain: definition, trigger coverage, examples, when-to-use, do-not-use. Nothing is left for the model to infer.</div>
           </div>
         </li>
         <li>
-          <span class="num">05</span>
+          <span class="num">04</span>
           <div>
             <div class="item-title">Output format control</div>
             <div class="item-body">Specifies the exact structure so descriptions behave consistently from one model to the next and downstream systems can parse them predictably.</div>
+          </div>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <div>
+            <div class="item-title">Constraint framing</div>
+            <div class="item-body">Defines what a good intent description optimizes for: specificity, coverage across phrasings, and non-overlap with neighboring intents.</div>
           </div>
         </li>
       </ol>
