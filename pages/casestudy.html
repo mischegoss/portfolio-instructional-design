@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Study — Tamar Auber</title>
+    <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -201,7 +202,7 @@
   </div>
   <div class="stat-cell">
     <div class="stat-number">3</div>
-    <div class="stat-label">Custom RAG chatbots shipped to production</div>
+    <div class="stat-label">Custom-built RAG chatbots in production</div>
   </div>
   <div class="stat-cell">
     <div class="stat-number">92%</div>
@@ -234,46 +235,29 @@
       <p>It was clear that a general-purpose chatbot wasn't the answer. The consequence of a hallucination — a confident, plausible, wrong answer — can be dire when documentation is aimed at IT professionals working on enterprise systems. A user following bad instructions can break a production workflow and set them back for days.</p>
       <div class="ws-callout">
         <div class="ws-callout-label">Design Requirement</div>
-        <p>Every answer had to be grounded strictly in versioned product documentation. No improvisation. No answers from outside the knowledge base. The bot needed to be grounded in the actual docs.</p>
+        <p>Every answer had to be grounded strictly in versioned product documentation. No improvisation. No answers from outside the knowledge base.</p>
       </div>
     </div>
 
     <div class="ws-section">
       <div class="ws-heading">The Approach</div>
-      <p>This was the second generation of the chatbot. The original vendor solution never performed well enough to be reliable, so I spent time iterating on and improving it across four product lines before ultimately replacing it entirely. This failed experiment gave me crucial insights into the limitations of the current model and the features users actually needed. Then I rebuilt the chatbots from the ground up in Python on Google Cloud. Three custom-built bots ran in production. Counting the modified vendor versions, seven shipped in total.</p>
+      <p>This was the second generation of the chatbot. The original vendor solution never performed well enough to be reliable, so I spent time iterating on and improving it across four product lines before ultimately replacing it entirely. This failed experiment gave me crucial insights into the limitations of the vendor model and the features users actually needed. Then I rebuilt the chatbots from the ground up in Python on Google Cloud. Three custom-built bots ran in production. Before them, I shipped four modified versions of the vendor bot, so seven shipped in total.</p>
       <p>The custom solution uses a <strong>RAG (retrieval-augmented generation)</strong> architecture, retrieving answers from the actual docs before generating a response, then surfacing inline source citations so users can verify exactly where the answer came from and navigate directly to the relevant page.</p>
       <p>For deeper troubleshooting, the chatbot integrates with the <strong>Zendesk API</strong> to search support articles, version-aware so a user on version 8.0 gets results tied to their version and not a newer release that might not apply.</p>
     </div>
 
     <div class="ws-section">
       <div class="ws-heading">Making It Reliable</div>
-      <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them first. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
+      <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
     </div>
 
     <div class="ws-section">
       <div class="ws-heading">The Outcome</div>
-      <div class="ws-outcomes">
-        <div class="ws-outcome">
-          <div class="ws-outcome-number">30%</div>
-          <div class="ws-outcome-text">Reduction in support escalations across all four product lines after launch. An escalation is a support ticket filed because the chatbot alone didn't resolve the question.</div>
-        </div>
-        <div class="ws-outcome">
-          <div class="ws-outcome-number">27% → &lt;9%</div>
-          <div class="ws-outcome-text">Fail rate improvement measured by thumbs up/down feedback. Support team also reported faster knowledge retrieval and higher-quality answers.</div>
-        </div>
-        <div class="ws-outcome">
-          <div class="ws-outcome-number">3</div>
-          <div class="ws-outcome-text">Custom-built RAG chatbots that ran in production, replacing the original vendor solution</div>
-        </div>
-        <div class="ws-outcome">
-          <div class="ws-outcome-number">92%</div>
-          <div class="ws-outcome-text">Increase in chatbot usage after launch, nearly double the prior baseline</div>
-        </div>
-      </div>
+      <p>Support escalations fell 30% across all four product lines after launch. An escalation is a support ticket filed because the chatbot alone didn't resolve the question. The support team also reported faster knowledge retrieval and higher-quality answers, and chatbot usage nearly doubled.</p>
     </div>
 
     <div class="ws-closing">
-      Shipping AI-powered documentation tooling isn't just a writing problem or just an engineering problem. It sits at the intersection, and that's exactly where I work.
+      Good AI documentation tooling takes both writing and engineering. I do both.
     </div>
 
     <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid #ebebeb; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
