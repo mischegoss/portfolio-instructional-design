@@ -198,6 +198,28 @@
         font-weight: 600;
       }
 
+      .measure-list {
+        list-style: none;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .measure-list li {
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: #2a2f3d;
+        padding-left: 1.1rem;
+        position: relative;
+      }
+      .measure-list li::before {
+        content: '–';
+        position: absolute;
+        left: 0;
+        color: #6b9fff;
+        font-weight: 700;
+      }
+
       .ws-callout {
         background: #fdf6ec;
         border-left: 3px solid #ffb347;
@@ -547,6 +569,30 @@
             training afterward. An engineer has a reference they can return to
             while actually writing descriptions.
           </p>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-heading">Measuring Success</div>
+
+          <p>
+            The training worked. I can't share exact figures, so here is how I
+            measure success on a rollout like this:
+          </p>
+
+          <ul class="measure-list">
+            <li>
+              <strong>Routing accuracy.</strong> Compare correct intent
+              predictions before and after descriptions are rewritten.
+            </li>
+            <li>
+              <strong>Support load.</strong> Track tickets caused by misrouted
+              intents, which should drop as descriptions improve.
+            </li>
+            <li>
+              <strong>Description quality.</strong> Count how many new
+              descriptions pass the field guide's checklist on first review.
+            </li>
+          </ul>
         </div>
 
         <div class="ws-section">
