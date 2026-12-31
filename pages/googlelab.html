@@ -39,7 +39,7 @@
         gap: 0.5rem;
         color: rgba(255, 255, 255, 0.45);
         text-decoration: none;
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         font-weight: 600;
@@ -59,11 +59,11 @@
       }
       nav .divider {
         color: rgba(255, 255, 255, 0.15);
-        font-size: 0.7rem;
+        font-size: 0.875rem;
       }
       nav .current {
         color: rgba(255, 255, 255, 0.6);
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         font-weight: 400;
@@ -74,7 +74,7 @@
         max-width: 960px;
       }
       .hero-tag {
-        font-size: 0.72rem;
+        font-size: 0.875rem;
         letter-spacing: 0.15em;
         text-transform: uppercase;
         color: #ffb347;
@@ -108,14 +108,14 @@
         gap: 0.2rem;
       }
       .meta-label {
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.65);
         font-weight: 600;
       }
       .meta-value {
-        font-size: 0.88rem;
+        font-size: 1rem;
         color: rgba(255, 255, 255, 0.8);
         font-weight: 500;
       }
@@ -130,7 +130,7 @@
       }
 
       .framing-heading {
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -141,7 +141,7 @@
       }
 
       .framing p {
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1.75;
         color: rgba(255, 255, 255, 0.65);
       }
@@ -170,7 +170,7 @@
       }
 
       .white-section p {
-        font-size: 0.97rem;
+        font-size: 1rem;
         line-height: 1.78;
         color: #333;
         margin-bottom: 0.9rem;
@@ -196,7 +196,7 @@
       }
 
       .screenshot-caption {
-        font-size: 0.67rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -215,7 +215,7 @@
       }
 
       .screenshot-note {
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         color: #5b616d;
         line-height: 1.5;
         padding: 0.6rem 0.85rem;
@@ -248,7 +248,7 @@
         background: #ffb347;
         color: #2a1800;
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.9rem;
+        font-size: 1rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -288,6 +288,16 @@
       }
     
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+
+  .pan { overflow-x: auto; }
+  .pan-hint { display: none; }
+  @media (max-width: 720px) {
+    .pan img { width: var(--pan, 1000px) !important; max-width: none !important; }
+    .pan-hint { display: block; font-size: 0.875rem; color: #5b616d; margin: 0.5rem 0 0; }
+  }
+  @media (min-width: 1000px) {
+    .wide-shot { width: min(1100px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
+  }
 </style>
   </head>
   <body>
@@ -377,10 +387,11 @@
             <div class="screenshot-caption">
               Course Context — Coursera Module Outline
             </div>
-            <img
+            <div class="pan" style="--pan: 560px" role="region" tabindex="0" aria-label="Screenshot of the Coursera module outline"><img
               src="../images/lab-placement.png"
               alt="Coursera module outline showing the lab as a graded assessment in Data modeling in the developer environment"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
             <div class="screenshot-note">
               The lab appears as a graded item in the "Data modeling in the
               developer environment" section of Module 5.
@@ -390,21 +401,23 @@
           <h2 class="ws-heading" style="margin-top: 0">
             Lab Tasks — Google Skills Environment
           </h2>
-          <div class="screenshot-block">
+          <div class="screenshot-block wide-shot">
             <div class="screenshot-caption">Task 2 — Create a data model</div>
-            <img
+            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 2"><img
               src="../images/task2.png"
               alt="Task 2: Create a data model showing step-by-step instructions in the Google Skills timed lab interface"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
           </div>
-          <div class="screenshot-block">
+          <div class="screenshot-block wide-shot">
             <div class="screenshot-caption">
               Task 4 — Define measures and dimensions
             </div>
-            <img
+            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 4"><img
               src="../images/task4.png"
               alt="Task 4: Define measures and dimensions showing LookML code snippet in the Google Skills timed lab interface"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
           </div>
           <div class="screenshot-note">
             The lab runs in a timed 90-minute sandbox connected to a live Google
@@ -467,7 +480,7 @@
       >
         <p
           style="
-            font-size: 0.65rem;
+            font-size: 0.875rem;
             font-weight: 700;
             letter-spacing: 0.16em;
             text-transform: uppercase;
@@ -493,7 +506,7 @@
         </p>
         <p
           style="
-            font-size: 0.93rem;
+            font-size: 1rem;
             color: #444;
             line-height: 1.65;
             margin-bottom: 1.75rem;
@@ -516,7 +529,7 @@
               background: #ffb347;
               color: #2a1800;
               font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.85rem;
+              font-size: 0.875rem;
               font-weight: 700;
               letter-spacing: 0.1em;
               text-transform: uppercase;
@@ -544,7 +557,7 @@
               border: 1.5px solid #ccc;
               color: #555;
               font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.85rem;
+              font-size: 0.875rem;
               font-weight: 700;
               letter-spacing: 0.1em;
               text-transform: uppercase;
