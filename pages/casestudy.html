@@ -148,6 +148,15 @@
     .ws-outcomes { grid-template-columns: 1fr; }
     .white-inner { padding: 0 1.5rem; }
   }
+  /* Mockups */
+  .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-top: 1.75rem; }
+  .mock-grid figure { margin: 0; }
+  .mock-grid .wide { grid-column: 1 / -1; }
+  .mock-grid .side { display: grid; grid-template-columns: subgrid; align-items: center; }
+  .mock-grid a { display: block; border: 1px solid #d4dae5; }
+  .mock-grid img { display: block; width: 100%; height: auto; }
+  .mock-grid figcaption { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.6; color: #2a2f3d; }
+  @media (max-width: 600px) { .mock-grid { grid-template-columns: 1fr; } .mock-grid .side { display: block; } }
 </style>
 </head>
 <body>
@@ -249,6 +258,37 @@
     <div class="ws-section">
       <div class="ws-heading">Making It Reliable</div>
       <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
+    </div>
+
+    <div class="ws-section" id="mockups">
+      <div class="ws-heading">Content Design Mockups</div>
+      <p>I also created the prompt and voice for RANI. The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. These mockups use Resolve’s general blue and show the content decisions behind it. I made them for this portfolio in 2026, with sample wording.</p>
+      <div class="mock-grid">
+        <figure>
+          <a href="../images/rani-mockup-1-first-open.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions."></a>
+          <figcaption><strong>Set expectations.</strong> The first screen says what RANI can help with and what it will ask before it answers.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-2-product-version.png"><img src="../images/rani-mockup-2-product-version.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI asking Which product and version do you use, with Actions Pro and version 8.0 selected."></a>
+          <figcaption><strong>Check the setup first.</strong> RANI always confirmed the product and version before it answered, because the right steps for one version can be wrong for another.</figcaption>
+        </figure>
+        <figure class="wide side">
+          <a href="../images/rani-mockup-3-answer.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></a>
+          <figcaption><strong>Show the source.</strong> Each part of the answer has a number that matches a linked page, so readers can check it before they act on it.</figcaption>
+        </figure>
+        <figure class="wide">
+          <a href="../images/rani-mockup-4-expanded.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></a>
+          <figcaption><strong>Give long answers room.</strong> The panel expanded both across and down, so a complex answer stayed readable without leaving the page. It was one of the features users praised most.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-5-no-answer.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI saying it could not find a release date in the Actions Pro 8.0 docs, with a button to open a support ticket."></a>
+          <figcaption><strong>Admit a gap.</strong> If the docs have no answer, RANI says so in the first sentence and offers a support ticket. In the shipped version, questions were also collected and sent to support once a week.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-6-feedback.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></a>
+          <figcaption><strong>Follow a down vote with help.</strong> RANI thanks the reader and offers a way to reach support, with no extra questions.</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="ws-section">
