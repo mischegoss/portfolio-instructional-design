@@ -65,7 +65,7 @@
       }
       .backnav .divider {
         color: rgba(255, 255, 255, 0.2);
-        font-size: 0.78rem;
+        font-size: 0.8rem;
       }
       .backnav .current {
         color: rgba(255, 255, 255, 0.7);
@@ -115,11 +115,11 @@
       }
       .doc-kicker {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #6b9fff;
+        color: #1f5ac8;
         margin-bottom: 0.6rem;
       }
       .doc-title {
@@ -133,7 +133,7 @@
       }
       .doc-header-right {
         text-align: right;
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         color: #6a6f7a;
         letter-spacing: 0.02em;
         line-height: 1.6;
@@ -143,7 +143,7 @@
         display: block;
         color: #0f1628;
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -162,7 +162,7 @@
       }
       .principle-opener .opener-label {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -189,11 +189,11 @@
 
       .section-label {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.78rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #6b9fff;
+        color: #1f5ac8;
         margin-bottom: 0.8rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid #e0eaff;
@@ -233,10 +233,10 @@
       }
       .tool-card .tool-num {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.14em;
-        color: #6b9fff;
+        color: #1f5ac8;
         margin-bottom: 0.3rem;
       }
       .tool-card .tool-title {
@@ -335,7 +335,7 @@
       }
       .closing-block .closing-label {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -377,7 +377,7 @@
         flex-wrap: wrap;
         gap: 0.6rem;
         font-size: 0.82rem;
-        color: #8a8f99;
+        color: #5b616d;
         letter-spacing: 0.02em;
       }
       .paper-footer a {
@@ -408,7 +408,7 @@
         font-family: 'Barlow Condensed', sans-serif;
         font-size: 1rem;
         font-weight: 800;
-        color: #6b9fff;
+        color: #1f5ac8;
         padding-top: 0.15rem;
         letter-spacing: 0.04em;
       }
@@ -439,7 +439,7 @@
         padding: 1.3rem 1.5rem;
         margin: 1.25rem 0;
         font-family: 'Courier New', monospace;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         line-height: 1.75;
         color: #2a2f3d;
         white-space: pre-wrap;
@@ -448,7 +448,7 @@
         overflow-y: auto;
       }
       .prompt-block .comment {
-        color: #888;
+        color: #5b616d;
         font-weight: 600;
       }
 
@@ -535,12 +535,14 @@
           color: #0f1628;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+</style>
   </head>
   <body>
-    <div class="backnav">
+    <nav class="backnav" aria-label="Breadcrumb">
       <a href="prompt.html">
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -551,9 +553,11 @@
         </svg>
         Prompt Engineering
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Team Field Guide</span>
-    </div>
+    </nav>
+
+<main>
 
     <div class="paper">
       <div class="paper-accent"></div>
@@ -644,7 +648,7 @@
             for a missing input, provide it before continuing.
           </p>
 
-          <div class="prompt-block">
+          <div class="prompt-block" tabindex="0" role="region" aria-label="Structured prompt text">
             <span class="comment">/* ROLE ASSIGNMENT */</span>
             You are generating an intent description for [system name], an
             AI-powered knowledge base that matches user queries to content using
@@ -866,5 +870,7 @@
         </div>
       </div>
     </div>
-  </body>
+  </main>
+
+</body>
 </html>

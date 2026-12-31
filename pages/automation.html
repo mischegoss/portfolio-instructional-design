@@ -30,7 +30,7 @@
     gap: 0.5rem;
     color: rgba(255,255,255,0.45);
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 600;
@@ -40,18 +40,18 @@
   nav a:hover { color: #4ecfa0; }
   nav a svg { width: 13px; height: 13px; transition: transform 0.2s; }
   nav a:hover svg { transform: translateX(-3px); }
-  nav .divider { color: rgba(255,255,255,0.15); font-size: 0.7rem; }
-  nav .current { color: rgba(255,255,255,0.6); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+  nav .divider { color: rgba(255,255,255,0.15); font-size: 0.875rem; }
+  nav .current { color: rgba(255,255,255,0.6); font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
 
   .hero { padding: 3rem 4rem 2.5rem; max-width: 960px; }
-  .hero-tag { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4ecfa0; margin-bottom: 0.75rem; font-weight: 600; }
+  .hero-tag { font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4ecfa0; margin-bottom: 0.75rem; font-weight: 600; }
   .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.05; margin-bottom: 1.5rem; }
   .hero h1 span { color: #4ecfa0; }
 
   .meta-row { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
   .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
-  .meta-label { font-size: 0.65rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; }
-  .meta-value { font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+  .meta-label { font-size: 0.875rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); font-weight: 600; }
+  .meta-value { font-size: 1rem; color: rgba(255,255,255,0.8); font-weight: 500; }
 
   /* Framing */
   .framing {
@@ -64,7 +64,7 @@
   }
 
   .framing-heading {
-    font-size: 0.67rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -75,7 +75,7 @@
   }
 
   .framing p {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.75;
     color: rgba(255,255,255,0.65);
   }
@@ -84,15 +84,15 @@
   .white-section { background: #fff; padding: 3.5rem 0 5rem; }
   .white-inner { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
 
-  .ws-heading { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #4ecfa0; margin-bottom: 0.85rem; margin-top: 1.75rem; }
+  .ws-heading { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0b7350; margin-bottom: 0.85rem; margin-top: 1.75rem; }
   .ws-heading:first-child { margin-top: 0; }
 
-  .white-section p { font-size: 0.97rem; line-height: 1.78; color: #333; margin-bottom: 0.9rem; }
+  .white-section p { font-size: 1rem; line-height: 1.78; color: #333; margin-bottom: 0.9rem; }
   .white-section p:last-child { margin-bottom: 0; }
   .white-section strong { color: #111; font-weight: 600; }
 
   .decision-list { list-style: none; margin: 0.5rem 0 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-  .decision-list li { font-size: 0.95rem; color: #333; line-height: 1.65; padding-left: 1.1rem; position: relative; }
+  .decision-list li { font-size: 1rem; color: #333; line-height: 1.65; padding-left: 1.1rem; position: relative; }
   .decision-list li::before { content: '–'; position: absolute; left: 0; color: #4ecfa0; font-weight: 700; }
   .decision-list li strong { color: #111; font-weight: 600; }
 
@@ -113,7 +113,7 @@
     background: #4ecfa0;
     color: #042e1e;
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -124,27 +124,33 @@
 
   .launch-btn:hover { background: #6eddb5; gap: 0.85rem; }
   .launch-btn svg { width: 13px; height: 13px; }
-  .launch-note { font-size: 0.78rem; color: #bbb; letter-spacing: 0.03em; }
+  .launch-note { font-size: 0.875rem; color: #5b616d; letter-spacing: 0.03em; }
 
   @media (max-width: 768px) {
     nav, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
     .white-inner { padding: 0 1.5rem; }
     .framing { grid-template-columns: 1fr; padding: 2rem 1.5rem 0; gap: 2rem; }
   }
+
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+  #demo-modal { margin: auto; border: 0; max-width: 480px; width: calc(100% - 3rem); padding: 2rem; background: #fff; }
+  #demo-modal::backdrop { background: rgba(0,0,0,0.7); }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Breadcrumb">
   <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
-    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     Portfolio
   </a>
-  <span class="divider">/</span>
+  <span class="divider" aria-hidden="true">/</span>
   <span class="current">Automation Enablement Module</span>
 </nav>
+
+<main>
 
 <div class="hero">
   <div class="hero-tag">eLearning Module · Change Enablement · Resolve Systems</div>
@@ -171,11 +177,11 @@
 
 <div class="framing">
   <div class="framing-block">
-    <div class="framing-heading">My Role</div>
+    <h2 class="framing-heading">My Role</h2>
     <p>I designed and built this module, including the instructional architecture, the interactive assessment, and the embedded AI assistant integration.</p>
   </div>
   <div class="framing-block">
-    <div class="framing-heading">The Design Challenge</div>
+    <h2 class="framing-heading">The Design Challenge</h2>
     <p>The real barrier to automation adoption isn't technical knowledge. It's organizational confidence. Every design decision here addresses that specific problem.</p>
   </div>
 </div>
@@ -183,10 +189,10 @@
 <div class="white-section">
   <div class="white-inner">
 
-    <div class="ws-heading">About This Module</div>
+    <h2 class="ws-heading">About This Module</h2>
     <p>This module is the entry point to Resolve's automation learning program, designed to help IT teams move from thinking about automation to concrete first steps.</p>
 
-    <div class="ws-heading">Design Decisions</div>
+    <h2 class="ws-heading">Design Decisions</h2>
     <ul class="decision-list">
       <li><strong>The Automatable persona</strong> provides a concrete real-world example throughout the module, allowing the learner to see the progress from concept to implementation.</li>
       <li><strong>The start-small framework</strong> (Choose → Define Success → Measure → Celebrate) is deliberately low-stakes to prevent overwhelming learners. The goal is a single successful automation to build credibility and provide a replicable model for success.</li>
@@ -195,7 +201,7 @@
       <li><strong>RANI, the embedded AI assistant</strong>, is positioned inside the module itself to allow direct answers to learners' questions without leaving the learning space.</li>
     </ul>
 
-    <div class="ws-heading">Measuring Success</div>
+    <h2 class="ws-heading">Measuring Success</h2>
     <p>Because the design challenge is confidence, success means more people starting real automation work. These are the signals I'd track:</p>
     <ul class="decision-list">
       <li><strong>Completion.</strong> Learners who finish the form with a chosen task and a defined success metric.</li>
@@ -204,9 +210,9 @@
     </ul>
 
     <div class="launch-row">
-      <button class="launch-btn" onclick="document.getElementById('demo-modal').style.display='flex'">
+      <button class="launch-btn" onclick="document.getElementById('demo-modal').showModal()">
         Launch Live Module
-        <svg viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
@@ -215,23 +221,23 @@
   </div>
 </div>
 
+</main>
+
 <!-- Modal -->
-<div id="demo-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; padding:1.5rem;">
-  <div style="background:#fff; max-width:480px; width:100%; padding:2rem; position:relative;">
-    <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#4ecfa0; margin-bottom:0.75rem;">Demo Version Note</p>
-    <p style="font-size:1rem; color:#0f1628; font-weight:600; line-height:1.4; margin-bottom:1rem; font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:0.03em;">This is a standalone preview</p>
-    <p style="font-size:0.93rem; color:#444; line-height:1.65; margin-bottom:1.75rem;">Links within the module are inactive, and the AI assistant and document download are only available in the full course deployment.</p>
+<dialog id="demo-modal" aria-labelledby="demo-modal-title">
+    <p style="font-size:0.875rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#0b7350; margin-bottom:0.75rem;">Demo Version Note</p>
+    <h2 id="demo-modal-title" style="font-size:1rem; color:#0f1628; font-weight:600; line-height:1.4; margin-bottom:1rem; font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:0.03em;">This is a standalone preview</h2>
+    <p style="font-size:1rem; color:#444; line-height:1.65; margin-bottom:1.75rem;">Links within the module are inactive, and the AI assistant and document download are only available in the full course deployment.</p>
     <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <a href="https://resolve-io.github.io/automation-identify/#/" target="_blank" onclick="document.getElementById('demo-modal').style.display='none'" style="display:inline-flex; align-items:center; gap:0.5rem; background:#4ecfa0; color:#042e1e; font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; text-decoration:none;">
+      <a href="https://resolve-io.github.io/automation-identify/#/" target="_blank" onclick="document.getElementById('demo-modal').close()" style="display:inline-flex; align-items:center; gap:0.5rem; background:#4ecfa0; color:#042e1e; font-family:'Barlow Condensed',sans-serif; font-size:0.875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; text-decoration:none;">
         Continue to Demo
-        <svg viewBox="0 0 13 13" fill="none" width="12" height="12"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="12" height="12"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <button onclick="document.getElementById('demo-modal').style.display='none'" style="background:transparent; border:1.5px solid #ccc; color:#555; font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; cursor:pointer;">
+      <button onclick="document.getElementById('demo-modal').close()" style="background:transparent; border:1.5px solid #ccc; color:#555; font-family:'Barlow Condensed',sans-serif; font-size:0.875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; cursor:pointer;">
         Go Back
       </button>
     </div>
-  </div>
-</div>
+  </dialog>
 
 </body>
 </html>
