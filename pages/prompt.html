@@ -118,7 +118,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(255, 255, 255, 0.65);
         font-weight: 600;
       }
       .meta-value {
@@ -137,7 +137,7 @@
       }
 
       .framing-heading {
-        font-size: 0.78rem;
+        font-size: 0.85rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -175,11 +175,11 @@
 
       .ws-heading {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.82rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #6b9fff;
+        color: #1f5ac8;
         margin-bottom: 1.15rem;
         padding-bottom: 0.7rem;
         border-bottom: 1px solid #e0eaff;
@@ -231,7 +231,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: #c8831a;
+        color: #8a5200;
         font-weight: 700;
         margin-bottom: 0.5rem;
       }
@@ -268,7 +268,7 @@
         font-family: 'Barlow Condensed', sans-serif;
         font-size: 3.5rem;
         font-weight: 800;
-        color: #6b9fff;
+        color: #1f5ac8;
         line-height: 1;
         letter-spacing: -0.02em;
       }
@@ -382,14 +382,16 @@
           margin-top: 0.75rem;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+</style>
   </head>
   <body>
-    <nav>
+    <nav aria-label="Breadcrumb">
       <a
         href="https://mischegoss.github.io/portfolio-tamar-auber/"
       >
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -400,9 +402,11 @@
         </svg>
         Portfolio
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Prompt Engineering</span>
     </nav>
+
+<main>
 
     <div class="hero">
       <div class="hero-tag">
@@ -441,7 +445,7 @@
 
     <div class="framing" style="grid-template-columns: 1fr">
       <div class="framing-block">
-        <div class="framing-heading">The Packet</div>
+        <h2 class="framing-heading">The Packet</h2>
         <p>
           A recent LLM migration caused intent prediction in our
           AI-powered knowledge base to silently fail. Small gaps or ambiguity in
@@ -458,7 +462,7 @@
     <div class="white-section">
       <div class="white-inner">
         <div class="ws-section">
-          <div class="ws-heading">The Situation</div>
+          <h2 class="ws-heading">The Situation</h2>
 
           <p>
             The training is a 30-minute working session for Support Engineering.
@@ -477,7 +481,7 @@
         </div>
 
         <div class="ws-section">
-          <div class="ws-heading">Layered Communication</div>
+          <h2 class="ws-heading">Layered Communication</h2>
 
           <p>
             Enterprise enablement works best when each audience receives the
@@ -497,7 +501,7 @@
               </div>
               <a href="promptemail.html" class="comm-tier-button">
                 View Email
-                <svg
+                <svg aria-hidden="true"
                   viewBox="0 0 13 13"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -522,7 +526,7 @@
               </div>
               <a href="promptmanager.html" class="comm-tier-button">
                 View Manager Brief
-                <svg
+                <svg aria-hidden="true"
                   viewBox="0 0 13 13"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -547,7 +551,7 @@
               </div>
               <a href="promptlearner.html" class="comm-tier-button">
                 View Field Guide
-                <svg
+                <svg aria-hidden="true"
                   viewBox="0 0 13 13"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -573,7 +577,7 @@
         </div>
 
         <div class="ws-section">
-          <div class="ws-heading">Measuring Success</div>
+          <h2 class="ws-heading">Measuring Success</h2>
 
           <p>
             The training worked. I can't share exact figures, so here is how I
@@ -604,5 +608,7 @@
         </div>
       </div>
     </div>
-  </body>
+  </main>
+
+</body>
 </html>

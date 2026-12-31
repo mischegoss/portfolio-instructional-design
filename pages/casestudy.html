@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case Study — Tamar Auber</title>
+<title>RANI documentation chatbot case study — Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,7 @@
 
   .meta-row { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2.5rem; }
   .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
-  .meta-label { font-size: 0.65rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; }
+  .meta-label { font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); font-weight: 600; }
   .meta-value { font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 500; }
 
   .gif-block {
@@ -68,7 +68,7 @@
   .gif-placeholder { display: flex; flex-direction: column; align-items: center; gap: 1rem; color: rgba(255,255,255,0.2); text-align: center; }
   .gif-placeholder svg { width: 48px; height: 48px; opacity: 0.3; }
   .gif-placeholder p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  .gif-block img { width: 100%; height: auto; display: block; }
+  .gif-block video { width: 100%; height: auto; display: block; }
 
   .stat-bar {
     display: grid;
@@ -80,7 +80,7 @@
 
   .stat-cell { background: #0f1628; padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
   .stat-number { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: #6b9fff; line-height: 1; letter-spacing: -0.01em; }
-  .stat-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); line-height: 1.3; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); line-height: 1.3; }
 
   /* Dark framing section */
   .framing {
@@ -95,7 +95,7 @@
   .framing-block {}
 
   .framing-heading {
-    font-size: 0.67rem;
+    font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -126,7 +126,7 @@
   .ws-section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid #e8e8e8; }
   .ws-section:last-of-type { border-bottom: none; }
 
-  .ws-heading { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #6b9fff; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e0eaff; }
+  .ws-heading { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1f5ac8; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e0eaff; }
 
   .white-section p { font-size: 1rem; line-height: 1.8; color: #2a2f3d; margin-bottom: 1rem; }
   .white-section p:last-child { margin-bottom: 0; }
@@ -134,7 +134,7 @@
   .white-section em { font-style: italic; color: #444; }
 
   .ws-callout { background: #fdf6ec; border-left: 3px solid #ffb347; padding: 1rem 1.25rem; margin: 1.25rem 0; }
-  .ws-callout-label { font-size: 0.63rem; letter-spacing: 0.13em; text-transform: uppercase; color: #c8831a; font-weight: 700; margin-bottom: 0.4rem; }
+  .ws-callout-label { font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase; color: #8a5200; font-weight: 700; margin-bottom: 0.4rem; }
   .ws-callout p { font-size: 0.93rem; color: #3a3020; margin: 0 !important; line-height: 1.65; }
 
   .ws-outcomes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.25rem; }
@@ -149,28 +149,37 @@
     .white-inner { padding: 0 1.5rem; }
   }
   /* Mockups */
-  .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-top: 1.75rem; }
+  .demo-note { margin: 0 4rem; padding: 1.25rem; background: #0f1628; font-size: 0.95rem; line-height: 1.65; color: rgba(255,255,255,0.8); }
+  .logic { margin: 0 0 1.25rem 1.4rem; font-size: 1rem; line-height: 1.7; color: #2a2f3d; }
+  .logic li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+  .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; width: min(1140px, calc(100vw - 3rem)); margin: 1.75rem 0 0 50%; transform: translateX(-50%); }
   .mock-grid figure { margin: 0; }
   .mock-grid .wide { grid-column: 1 / -1; }
   .mock-grid .side { display: grid; grid-template-columns: subgrid; align-items: center; }
   .mock-grid a { display: block; border: 1px solid #d4dae5; }
   .mock-grid img { display: block; width: 100%; height: auto; }
   .mock-grid figcaption { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.6; color: #2a2f3d; }
-  @media (max-width: 600px) { .mock-grid { grid-template-columns: 1fr; } .mock-grid .side { display: block; } }
+  @media (max-width: 960px) { .mock-grid { grid-template-columns: minmax(0, 560px); justify-content: center; } .mock-grid .side { display: block; } }
+  @media (max-width: 400px) { .stat-bar { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) { .demo-note { margin: 0 1.5rem; } }
+
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Breadcrumb">
   <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
-    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     Portfolio
   </a>
-  <span class="divider">/</span>
+  <span class="divider" aria-hidden="true">/</span>
   <span class="current">Case Study</span>
 </nav>
+
+<main>
 
 <div class="hero">
   <div class="hero-tag">Case Study · AI / RAG Architecture · Resolve Systems</div>
@@ -196,9 +205,11 @@
 </div>
 
 <div class="gif-block">
- <img src="../images/chatbot.gif" alt="RANI chatbot demo">
+ <video controls muted playsinline preload="metadata" poster="../images/rani-demo-poster.jpg" width="1920" height="984" aria-label="Silent recording of RANI answering a question in the Actions Pro 8.0 docs" aria-describedby="demo-description"><source src="../images/rani-demo.mp4" type="video/mp4"></video>
  
 </div>
+
+<p class="demo-note" id="demo-description">In this silent recording, a reader in the 8.0 docs asks, “What is a remote executor?” RANI answers from the 8.0 docs and links its sources, then offers to search the support articles. The most recent article covers 6.3, so that answer opens with “In Pro 6.3.”</p>
 
 <div class="stat-bar">
   <div class="stat-cell">
@@ -221,11 +232,11 @@
 
 <div class="framing">
   <div class="framing-block">
-    <div class="framing-heading">My Role</div>
+    <h2 class="framing-heading">My Role</h2>
     <p>I owned this project end-to-end: architecture, infrastructure, testing, and iteration.</p>
   </div>
   <div class="framing-block">
-    <div class="framing-heading">Why I Built It This Way</div>
+    <h2 class="framing-heading">Why I Built It This Way</h2>
     <p>The core decisions were driven by a single requirement: every answer had to come from the documentation and support knowledge base only. No improvisation, no outside sources.</p>
   </div>
 </div>
@@ -234,13 +245,13 @@
   <div class="white-inner">
 
     <div class="ws-section">
-      <div class="ws-heading">The Problem</div>
+      <h2 class="ws-heading">The Problem</h2>
       <p>Enterprise documentation at scale creates a self-service gap. Users have questions. The answers exist somewhere in the docs. But <em>somewhere</em> isn't good enough when you're trying to resolve a critical issue or find a solution fast.</p>
       <p>As a result, users were turning to the support team to find answers that existed in the docs. This increased the burden on support staff and pushed resolution times out, sometimes by days. The out-of-the-box solution made it worse: a general-purpose chatbot purchased from a vendor struggled with deeply nested documentation and highly technical language, producing misleading or outright hallucinated answers at a <strong>27% fail rate</strong> even on simple requests. The vendor also had no way to surface the richer step-by-step content in the support knowledge base, leaving a significant portion of available answers unreachable except by contacting support.</p>
     </div>
 
     <div class="ws-section">
-      <div class="ws-heading">The Constraint That Mattered</div>
+      <h2 class="ws-heading">The Constraint That Mattered</h2>
       <p>It was clear that a general-purpose chatbot wasn't the answer. The consequence of a hallucination — a confident, plausible, wrong answer — can be dire when documentation is aimed at IT professionals working on enterprise systems. A user following bad instructions can break a production workflow and set them back for days.</p>
       <div class="ws-callout">
         <div class="ws-callout-label">Design Requirement</div>
@@ -249,50 +260,61 @@
     </div>
 
     <div class="ws-section">
-      <div class="ws-heading">The Approach</div>
+      <h2 class="ws-heading">The Approach</h2>
       <p>This was the second generation of the chatbot. The original vendor solution never performed well enough to be reliable, so I spent time iterating on and improving it across four product lines before ultimately replacing it entirely. This failed experiment gave me crucial insights into the limitations of the vendor model and the features users actually needed. Then I rebuilt the chatbots from the ground up in Python on Google Cloud. Three custom-built bots ran in production. Before them, I shipped four modified versions of the vendor bot, so seven shipped in total.</p>
       <p>The custom solution uses a <strong>RAG (retrieval-augmented generation)</strong> architecture, retrieving answers from the actual docs before generating a response, then surfacing inline source citations so users can verify exactly where the answer came from and navigate directly to the relevant page.</p>
-      <p>For deeper troubleshooting, the chatbot integrates with the <strong>Zendesk API</strong> to search support articles, version-aware so a user on version 8.0 gets results tied to their version and not a newer release that might not apply.</p>
+      <p>For deeper troubleshooting, the chatbot connects to the <strong>Zendesk API</strong> to search support articles.</p>
+    </div>
+
+    <div class="ws-section" id="version-check">
+      <h2 class="ws-heading">Checking the Version First</h2>
+      <p>The right steps for one version can be wrong for another. So the version check comes before the answer, and RANI follows the same order every time:</p>
+      <ol class="logic">
+        <li><strong>Start with the reader’s version.</strong> RANI confirms the product and version, then looks for an answer that fits them.</li>
+        <li><strong>Fall back to the most recent version.</strong> If nothing covers the reader’s version, RANI uses the most recent content that answers the question.</li>
+        <li><strong>Say which version the answer covers.</strong> The reader knows before they try a step whether it was written for their setup.</li>
+      </ol>
+      <p>The recording at the top of this page shows all three. The reader is on 8.0, so RANI checks 8.0 first. The most recent support article covers 6.3, so RANI says “In Pro 6.3” at the start of that answer and names the 6.3 article as its source.</p>
     </div>
 
     <div class="ws-section">
-      <div class="ws-heading">Making It Reliable</div>
+      <h2 class="ws-heading">Making It Reliable</h2>
       <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
     </div>
 
     <div class="ws-section" id="mockups">
-      <div class="ws-heading">Content Design Mockups</div>
+      <h2 class="ws-heading">Content Design Mockups</h2>
       <p>I also created the prompt and voice for RANI. The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. These mockups use Resolve’s general blue and show the content decisions behind it. I made them for this portfolio in 2026, with sample wording.</p>
       <div class="mock-grid">
         <figure>
-          <a href="../images/rani-mockup-1-first-open.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions."></a>
+          <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions: What is a remote executor, and How do I install RSRemote on Linux."></picture></a>
           <figcaption><strong>Set expectations.</strong> The first screen says what RANI can help with and what it will ask before it answers.</figcaption>
         </figure>
         <figure>
-          <a href="../images/rani-mockup-2-product-version.png"><img src="../images/rani-mockup-2-product-version.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI asking Which product and version do you use, with Actions Pro and version 8.0 selected."></a>
-          <figcaption><strong>Check the setup first.</strong> RANI always confirmed the product and version before it answered, because the right steps for one version can be wrong for another.</figcaption>
+          <a href="../images/rani-mockup-2-product-version.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-product-version.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI asking Which product and version do you use, with Actions Pro and version 8.0 selected."></picture></a>
+          <figcaption><strong>Check the setup first.</strong> RANI always confirmed the product and version before it answered. If the best match was for another version, the answer said so.</figcaption>
         </figure>
         <figure class="wide side">
-          <a href="../images/rani-mockup-3-answer.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></a>
+          <a href="../images/rani-mockup-3-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-3-phone.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></picture></a>
           <figcaption><strong>Show the source.</strong> Each part of the answer has a number that matches a linked page, so readers can check it before they act on it.</figcaption>
         </figure>
         <figure class="wide">
-          <a href="../images/rani-mockup-4-expanded.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></a>
+          <a href="../images/rani-mockup-4-expanded.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-4-phone.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></picture></a>
           <figcaption><strong>Give long answers room.</strong> The panel expanded both across and down, so a complex answer stayed readable without leaving the page. It was one of the features users praised most.</figcaption>
         </figure>
         <figure>
-          <a href="../images/rani-mockup-5-no-answer.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI saying it could not find a release date in the Actions Pro 8.0 docs, with a button to open a support ticket."></a>
-          <figcaption><strong>Admit a gap.</strong> If the docs have no answer, RANI says so in the first sentence and offers a support ticket. In the shipped version, questions were also collected and sent to support once a week.</figcaption>
+          <a href="../images/rani-mockup-5-no-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-5-phone.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a reader asking why an automation failed last night. RANI says it can’t see automation runs, so it can’t tell why this one failed. It offers a button to open a support ticket and a link to Common Issues and Log Collection."></picture></a>
+          <figcaption><strong>Admit a gap.</strong> If RANI can’t answer, it says so in the first sentence, explains why, and offers a support ticket. In the shipped version, questions were also collected and sent to support once a week.</figcaption>
         </figure>
         <figure>
-          <a href="../images/rani-mockup-6-feedback.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></a>
+          <a href="../images/rani-mockup-6-feedback.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-6-phone.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></picture></a>
           <figcaption><strong>Follow a down vote with help.</strong> RANI thanks the reader and offers a way to reach support, with no extra questions.</figcaption>
         </figure>
       </div>
     </div>
 
     <div class="ws-section">
-      <div class="ws-heading">The Outcome</div>
+      <h2 class="ws-heading">The Outcome</h2>
       <p>Support escalations fell 30% across all four product lines after launch. An escalation is a support ticket filed because the chatbot alone didn't resolve the question. The support team also reported faster knowledge retrieval and higher-quality answers, and chatbot usage nearly doubled.</p>
     </div>
 
@@ -303,15 +325,17 @@
     <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid #ebebeb; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
       <a href="https://youtu.be/AHXfQGmsHgc?si=lMcKM797mDnFhcrE" target="_blank" style="display:inline-flex; align-items:center; gap:0.6rem; background:#6b9fff; color:#080d1a; font-family:'Barlow Condensed',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.85rem 1.75rem; text-decoration:none;">
         Watch the Demo Video
-        <svg viewBox="0 0 13 13" fill="none" width="13" height="13" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="13" height="13" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
-      <span style="font-size:0.78rem; color:#aaa; letter-spacing:0.03em;">Recorded while the chatbot was in production</span>
+      <span style="font-size:0.78rem; color: #5b616d; letter-spacing:0.03em;">Recorded while the chatbot was in production</span>
     </div>
 
   </div>
 </div>
+
+</main>
 
 </body>
 </html>

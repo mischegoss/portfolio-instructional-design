@@ -85,7 +85,7 @@
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #6b9fff;
+    color: #1f5ac8;
     margin-bottom: 0.6rem;
   }
   .doc-title {
@@ -123,11 +123,11 @@
 
   .section-label {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #6b9fff;
+    color: #1f5ac8;
     margin-bottom: 0.8rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #e0eaff;
@@ -203,7 +203,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 1rem;
     font-weight: 800;
-    color: #6b9fff;
+    color: #1f5ac8;
     padding-top: 0.15rem;
     letter-spacing: 0.04em;
   }
@@ -333,7 +333,7 @@
     flex-wrap: wrap;
     gap: 0.6rem;
     font-size: 0.82rem;
-    color: #8a8f99;
+    color: #5b616d;
     letter-spacing: 0.02em;
   }
   .paper-footer a { color: #6b9fff; text-decoration: none; font-weight: 600; }
@@ -360,20 +360,24 @@
     .outcome-box { background: #fff; color: #0f1628; border-left: 4px solid #6b9fff; }
     .outcome-box p { color: #0f1628; }
   }
+
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
 </style>
 </head>
 <body>
 
-<div class="backnav">
+<nav class="backnav" aria-label="Breadcrumb">
   <a href="prompt.html">
-    <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     Prompt Engineering
   </a>
-  <span class="divider">/</span>
+  <span class="divider" aria-hidden="true">/</span>
   <span class="current">Manager Brief</span>
-</div>
+</nav>
+
+<main>
 
 <div class="paper">
   <div class="paper-accent"></div>
@@ -491,6 +495,8 @@
 
   </div>
 </div>
+
+</main>
 
 </body>
 </html>

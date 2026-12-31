@@ -108,10 +108,10 @@
         gap: 0.2rem;
       }
       .meta-label {
-        font-size: 0.65rem;
+        font-size: 0.75rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.65);
         font-weight: 600;
       }
       .meta-value {
@@ -130,7 +130,7 @@
       }
 
       .framing-heading {
-        font-size: 0.67rem;
+        font-size: 0.85rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -157,11 +157,11 @@
       }
 
       .ws-heading {
-        font-size: 0.67rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #ffb347;
+        color: #8f5500;
         margin-bottom: 0.85rem;
         margin-top: 1.75rem;
       }
@@ -216,7 +216,7 @@
 
       .screenshot-note {
         font-size: 0.78rem;
-        color: #aaa;
+        color: #5b616d;
         line-height: 1.5;
         padding: 0.6rem 0.85rem;
         background: #fafafa;
@@ -286,12 +286,14 @@
           grid-template-columns: 1fr;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+</style>
   </head>
   <body>
-    <nav>
+    <nav aria-label="Breadcrumb">
       <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -302,9 +304,11 @@
         </svg>
         Portfolio
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Google Cloud Lab</span>
     </nav>
+
+<main>
 
     <div class="hero">
       <div class="hero-tag">
@@ -337,14 +341,14 @@
 
     <div class="framing">
       <div class="framing-block">
-        <div class="framing-heading">My Role</div>
+        <h2 class="framing-heading">My Role</h2>
         <p>
           I wrote the task instructions, scaffolded steps, and grading
           checkpoints that run in a live testing environment.
         </p>
       </div>
       <div class="framing-block">
-        <div class="framing-heading">The Writing Challenge</div>
+        <h2 class="framing-heading">The Writing Challenge</h2>
         <p>
           The core challenge was translating LookML, a domain-specific modeling
           language, into steps precise enough to execute in a live IDE for users
@@ -355,7 +359,7 @@
 
     <div class="white-section">
       <div class="white-inner">
-        <div class="ws-heading">About This Lab</div>
+        <h2 class="ws-heading">About This Lab</h2>
         <p>
           This hands-on lab is part of the
           <strong>Google Cloud Data Analytics Certificate</strong>, a program
@@ -383,9 +387,9 @@
             </div>
           </div>
 
-          <div class="ws-heading" style="margin-top: 0">
+          <h2 class="ws-heading" style="margin-top: 0">
             Lab Tasks — Google Skills Environment
-          </div>
+          </h2>
           <div class="screenshot-block">
             <div class="screenshot-caption">Task 2 — Create a data model</div>
             <img
@@ -418,7 +422,7 @@
             "
           >
             View on Coursera
-            <svg
+            <svg aria-hidden="true"
               viewBox="0 0 13 13"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -436,7 +440,9 @@
       </div>
     </div>
 
-    <!-- Modal -->
+    </main>
+
+<!-- Modal -->
     <div
       id="access-modal"
       style="
@@ -519,7 +525,7 @@
             "
           >
             Continue to Coursera
-            <svg viewBox="0 0 13 13" fill="none" width="12" height="12">
+            <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="12" height="12">
               <path
                 d="M1 12L12 1M12 1H5M12 1V8"
                 stroke="currentColor"
