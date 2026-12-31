@@ -446,7 +446,7 @@
     <div class="framing" style="grid-template-columns: 1fr">
       <div class="framing-block">
         <h2 class="framing-heading">The Packet</h2>
-        <p>When we moved to a new AI model, our knowledge base quietly started matching questions to the wrong answers. The old ChatGPT model could guess what a vague intent description meant. The new one couldn’t, and small gaps led to wrong routing and more support issues. I built a training to fix it, plus this packet: three pieces, each written for the people who needed to act on it.</p>
+        <p>When we moved to a new LLM, intent prediction in our AI-powered knowledge base started failing silently. Intent prediction is how the system matches a question to the right content. The old ChatGPT model could infer what a vague intent description meant. The new one reads descriptions more literally, so small gaps led to incorrect routing and more support issues. I built a training to fix it, plus this packet: three pieces, each written for the people who needed to act on it.</p>
       </div>
     </div>
 
@@ -549,8 +549,8 @@
           <p>The training worked. I can’t share exact numbers, but here’s how I measure success on a rollout like this:</p>
 
           <ul class="measure-list">
-            <li><strong>Routing accuracy.</strong> Compare how often the right intent is matched before and after the descriptions are rewritten.</li>
-            <li><strong>Support load.</strong> Track tickets caused by the wrong match. They should drop as descriptions improve.</li>
+            <li><strong>Routing accuracy.</strong> Compare how often the right intent is predicted before and after the descriptions are rewritten.</li>
+            <li><strong>Support load.</strong> Track tickets caused by misrouted intents. They should drop as descriptions improve.</li>
             <li><strong>Description quality.</strong> Count how many new descriptions pass the field guide’s checklist on the first review.</li>
           </ul>
         </div>
