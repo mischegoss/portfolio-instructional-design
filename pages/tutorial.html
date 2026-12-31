@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Integration Runbook — Tamar Auber</title>
+    <title>Integration Runbook | Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
@@ -587,14 +587,12 @@
     <div class="white-section">
       <div class="white-inner">
         <div class="portfolio-note">
-          Product names, domain names, and vendor-specific identifiers have been
-          generalized for portfolio use. Documentation structure, technical
-          depth, and integration patterns reflect original work.
+          I changed the product names, domain names, and vendor details for this portfolio. The structure, technical depth, and integration patterns are from my original work.
         </div>
 
         <div class="ws-section">
           <div class="sample-label">Sample 1 of 2</div>
-          <div class="part-heading">ARIA Integration — System Overview</div>
+          <div class="part-heading">ARIA Integration: System Overview</div>
           <div class="part-meta">
             Conceptual overview &nbsp;·&nbsp; Reading time: 4 minutes
             &nbsp;·&nbsp; Audience: New integration developers
@@ -603,7 +601,7 @@
           <h2 class="ws-heading">Learning Objective</h2>
           <p>
             Understand how ARIA connects a chat interface to a workflow
-            automation platform — so users can trigger backend processes through
+            automation platform, so users can trigger backend processes through
             conversation and get results without leaving their chat window.
           </p>
 
@@ -611,19 +609,19 @@
           <p>Familiarity with the following is helpful but not required:</p>
           <ul class="plain-list">
             <li>
-              <strong>APIs</strong> — Systems exchange data through structured
+              <strong>APIs:</strong> Systems exchange data through structured
               requests and responses
             </li>
             <li>
-              <strong>Webhooks</strong> — Event-driven HTTP requests that push
+              <strong>Webhooks:</strong> Event-driven HTTP requests that push
               data between systems
             </li>
             <li>
-              <strong>JSON</strong> — Structured data format for API
+              <strong>JSON:</strong> Structured data format for API
               communication
             </li>
             <li>
-              <strong>Parameters</strong> — Discrete pieces of information
+              <strong>Parameters:</strong> Discrete pieces of information
               collected from users
             </li>
           </ul>
@@ -632,8 +630,7 @@
           <p>
             ARIA connects HelixBot (a conversational AI platform) to FlowEngine
             (a workflow automation platform). A user types a request in chat,
-            HelixBot collects what it needs, and FlowEngine runs the workflow —
-            all without the user touching another system.
+            HelixBot collects what it needs, and FlowEngine runs the workflow, all without the user touching another system.
           </p>
           <div class="callout info">
             <div class="callout-label">Key Capability</div>
@@ -657,8 +654,7 @@
           <p>
             The two systems talk to each other via webhook. HelixBot sends a
             JSON payload to FlowEngine's API, holds the conversation open, and
-            displays whatever FlowEngine returns. The user sees only the result
-            — the plumbing is invisible.
+            displays whatever FlowEngine returns. The user sees only the result. The plumbing is invisible.
           </p>
 
           <div
@@ -876,7 +872,7 @@
             </svg>
             <div class="sequence-caption">
               <span class="pan-hint">Swipe sideways to see the whole diagram.</span>
-              Bi-directional flow — one user request, two webhook calls between
+              Bi-directional flow: one user request, two webhook calls between
               HelixBot and FlowEngine.
             </div>
           </div>
@@ -918,7 +914,7 @@
                 <td>
                   HelixBot packages all inputs and session context into the JSON
                   format FlowEngine expects. A mapping script handles the
-                  translation automatically — it ships with the pre-built
+                  translation automatically. It ships with the pre-built
                   templates, so you don't write it yourself.
                 </td>
               </tr>
@@ -982,14 +978,14 @@
           <div class="bridge-note">
             <strong>Context:</strong> This second sample covers a different
             integration in the same playbook. The ITSM Platform here is a
-            separate back-end system from FlowEngine — HelixBot is the common
+            separate back-end system from FlowEngine. HelixBot is the common
             front end, but this guide wires it to a ticketing system rather than
             a workflow engine.
           </div>
 
           <p>
             At this point, HelixBot can send requests to the ITSM Platform. This
-            guide sets up the other direction — so the ITSM Platform can send
+            guide sets up the other direction, so the ITSM Platform can send
             data back to HelixBot. You'll work entirely inside the ITSM Platform
             interface. Before you start, confirm that the prior setup step
             (committing the Helix update set) is complete.
@@ -1012,7 +1008,7 @@
               </div>
               <div class="callout warn">
                 <div class="callout-label">Important</div>
-                All steps below happen in the ITSM Platform — not in HelixBot.
+                All steps below happen in the ITSM Platform, not in HelixBot.
               </div>
               <ol>
                 <li>Open your ITSM Platform instance in a browser.</li>
@@ -1035,7 +1031,7 @@
                   Check your application scope first
                 </div>
                 If you're in the wrong application scope, the Helix fields will
-                not appear in the form — and you won't be able to save settings.
+                not appear in the form, and you won't be able to save settings.
                 Before proceeding, look for a scope banner at the top of the
                 ITSM Platform and switch to the
                 <strong>Helix</strong> application scope if prompted.
@@ -1060,7 +1056,7 @@
               <div class="callout info">
                 <div class="callout-label">Case sensitive</div>
                 All three values below are case-sensitive. Copy them exactly as
-                shown — including lowercase, punctuation, and the trailing slash
+                shown, including lowercase, punctuation, and the trailing slash
                 on the URL.
               </div>
               <table class="cred-table">
@@ -1156,7 +1152,7 @@
 
           <div class="trouble-item">
             <div class="trouble-title">
-              Connection test fails — Missing roles
+              Connection test fails: Missing roles
             </div>
             <div class="trouble-cause">
               Cause: Integration user missing required roles
@@ -1179,7 +1175,7 @@
 
           <div class="trouble-item">
             <div class="trouble-title">
-              Connection test fails — Authentication error
+              Connection test fails: Authentication error
             </div>
             <div class="trouble-cause">
               Cause: Incorrect username or password
@@ -1199,7 +1195,7 @@
           </div>
 
           <div class="trouble-item">
-            <div class="trouble-title">Connection test fails — URL error</div>
+            <div class="trouble-title">Connection test fails: URL error</div>
             <div class="trouble-cause">Cause: Missing trailing slash</div>
             <ul class="trouble-fix">
               <li>
@@ -1221,7 +1217,7 @@
 
           <div class="trouble-item">
             <div class="trouble-title">
-              Connection test fails — Network error
+              Connection test fails: Network error
             </div>
             <div class="trouble-cause">
               Cause: Firewall or network configuration
