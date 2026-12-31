@@ -148,6 +148,13 @@
     .ws-outcomes { grid-template-columns: 1fr; }
     .white-inner { padding: 0 1.5rem; }
   }
+  /* Mockups */
+  .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; margin-top: 1.75rem; }
+  .mock-grid figure { margin: 0; }
+  .mock-grid a { display: block; border: 1px solid #d5ddd8; }
+  .mock-grid img { display: block; width: 100%; height: auto; }
+  .mock-grid figcaption { margin-top: 0.75rem; font-size: 0.92rem; line-height: 1.6; color: #2a2f3d; }
+  @media (max-width: 600px) { .mock-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -249,6 +256,29 @@
     <div class="ws-section">
       <div class="ws-heading">Making It Reliable</div>
       <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
+    </div>
+
+    <div class="ws-section" id="mockups">
+      <div class="ws-heading">Content Design Mockups</div>
+      <p>I also created the prompt and voice for RANI. The recording at the top of this page shows the assistant that shipped. These mockups, made in 2026, rework four moments from it to show the content decisions up close. The wording is sample content.</p>
+      <div class="mock-grid">
+        <figure>
+          <a href="../images/rani-mockup-1-first-open.png"><img src="../images/rani-mockup-1-first-open.png" width="960" height="1800" loading="lazy" alt="Mockup of RANI on first open. It asks What are you trying to do, says where answers come from, and offers two sample questions."></a>
+          <figcaption><strong>Set expectations.</strong> The first screen says where answers come from and what happens when there isn’t one.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-2-answer.png"><img src="../images/rani-mockup-2-answer.png" width="960" height="1800" loading="lazy" alt="Mockup of a RANI answer: three numbered steps, a note to publish the workflow first, and two numbered sources."></a>
+          <figcaption><strong>Show the source.</strong> Each part of the answer has a number that matches a linked page, so readers can check a step before they try it.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-3-no-answer.png"><img src="../images/rani-mockup-3-no-answer.png" width="960" height="1800" loading="lazy" alt="Mockup of RANI saying it could not find a limit in the version 8.0 docs, with a button to open a support ticket."></a>
+          <figcaption><strong>Admit a gap.</strong> If the docs have no answer, RANI says so in the first sentence and offers a support ticket. In the shipped version, questions were also collected and sent to support once a week.</figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-4-feedback.png"><img src="../images/rani-mockup-4-feedback.png" width="960" height="1800" loading="lazy" alt="Mockup of RANI feedback after a No vote. It says a person will check the answer and offers a support ticket."></a>
+          <figcaption><strong>Make a No vote count.</strong> A down vote prompted a check of the answer. This screen tells the reader that and offers a way to reach support.</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="ws-section">
