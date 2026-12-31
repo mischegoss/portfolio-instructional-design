@@ -65,7 +65,7 @@
       }
       .backnav .divider {
         color: rgba(255, 255, 255, 0.2);
-        font-size: 0.78rem;
+        font-size: 0.8rem;
       }
       .backnav .current {
         color: rgba(255, 255, 255, 0.7);
@@ -97,11 +97,11 @@
       }
       .email-strip-tag {
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #6b9fff;
+        color: #1f5ac8;
       }
       .email-strip-label {
         font-size: 0.8rem;
@@ -139,7 +139,7 @@
         font-weight: 600;
         color: #6a6f7a;
         min-width: 58px;
-        font-size: 0.85rem;
+        font-size: 0.9rem;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         padding-top: 0.08rem;
@@ -149,7 +149,7 @@
       }
       .email-header-val .email-addr {
         color: #6a6f7a;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
       }
 
       /* Body */
@@ -197,8 +197,8 @@
         gap: 0.5rem;
       }
       .email-footer-meta {
-        font-size: 0.78rem;
-        color: #8a8f99;
+        font-size: 0.8rem;
+        color: #5b616d;
         letter-spacing: 0.02em;
       }
       .email-footer-meta strong {
@@ -247,12 +247,14 @@
           max-width: 100%;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+</style>
   </head>
   <body>
-    <div class="backnav">
+    <nav class="backnav" aria-label="Breadcrumb">
       <a href="prompt.html">
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -263,9 +265,11 @@
         </svg>
         Prompt Engineering
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Email to Leadership</span>
-    </div>
+    </nav>
+
+<main>
 
     <div class="email">
       <div class="email-strip">
@@ -276,10 +280,10 @@
       </div>
 
       <div class="email-subject-row">
-        <div class="email-subject">
+        <h1 class="email-subject">
           Brief proposal: 30-minute prompt engineering training for Support
           Engineering to improve intent prediction outcomes
-        </div>
+        </h1>
       </div>
 
       <div class="email-headers">
@@ -355,11 +359,13 @@
           >Companion to the
           <a
             href="prompt.html"
-            style="color: #6b9fff; text-decoration: none; font-weight: 600"
+            style="color: #1f5ac8; font-weight: 600"
             >full training</a
           ></span
         >
       </div>
     </div>
-  </body>
+  </main>
+
+</body>
 </html>

@@ -39,7 +39,7 @@
         gap: 0.5rem;
         color: rgba(255, 255, 255, 0.45);
         text-decoration: none;
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         font-weight: 600;
@@ -59,11 +59,11 @@
       }
       nav .divider {
         color: rgba(255, 255, 255, 0.15);
-        font-size: 0.7rem;
+        font-size: 0.875rem;
       }
       nav .current {
         color: rgba(255, 255, 255, 0.6);
-        font-size: 0.78rem;
+        font-size: 0.875rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         font-weight: 400;
@@ -74,7 +74,7 @@
         max-width: 960px;
       }
       .hero-tag {
-        font-size: 0.72rem;
+        font-size: 0.875rem;
         letter-spacing: 0.15em;
         text-transform: uppercase;
         color: #ffb347;
@@ -108,14 +108,14 @@
         gap: 0.2rem;
       }
       .meta-label {
-        font-size: 0.65rem;
+        font-size: 0.875rem;
         letter-spacing: 0.13em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(255, 255, 255, 0.65);
         font-weight: 600;
       }
       .meta-value {
-        font-size: 0.88rem;
+        font-size: 1rem;
         color: rgba(255, 255, 255, 0.8);
         font-weight: 500;
       }
@@ -130,7 +130,7 @@
       }
 
       .framing-heading {
-        font-size: 0.67rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -141,7 +141,7 @@
       }
 
       .framing p {
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1.75;
         color: rgba(255, 255, 255, 0.65);
       }
@@ -157,11 +157,11 @@
       }
 
       .ws-heading {
-        font-size: 0.67rem;
+        font-size: 1rem;
         font-weight: 700;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #ffb347;
+        color: #8f5500;
         margin-bottom: 0.85rem;
         margin-top: 1.75rem;
       }
@@ -170,7 +170,7 @@
       }
 
       .white-section p {
-        font-size: 0.97rem;
+        font-size: 1rem;
         line-height: 1.78;
         color: #333;
         margin-bottom: 0.9rem;
@@ -196,7 +196,7 @@
       }
 
       .screenshot-caption {
-        font-size: 0.67rem;
+        font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -215,8 +215,8 @@
       }
 
       .screenshot-note {
-        font-size: 0.78rem;
-        color: #aaa;
+        font-size: 0.875rem;
+        color: #5b616d;
         line-height: 1.5;
         padding: 0.6rem 0.85rem;
         background: #fafafa;
@@ -248,7 +248,7 @@
         background: #ffb347;
         color: #2a1800;
         font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.9rem;
+        font-size: 1rem;
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -286,12 +286,24 @@
           grid-template-columns: 1fr;
         }
       }
-    </style>
+    
+  a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
+
+  .pan { overflow-x: auto; }
+  .pan-hint { display: none; }
+  @media (max-width: 720px) {
+    .pan img { width: var(--pan, 1000px) !important; max-width: none !important; }
+    .pan-hint { display: block; font-size: 0.875rem; color: #5b616d; margin: 0.5rem 0 0; }
+  }
+  @media (min-width: 1000px) {
+    .wide-shot { width: min(1100px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
+  }
+</style>
   </head>
   <body>
-    <nav>
+    <nav aria-label="Breadcrumb">
       <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
-        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
             stroke="currentColor"
@@ -302,9 +314,11 @@
         </svg>
         Portfolio
       </a>
-      <span class="divider">/</span>
+      <span class="divider" aria-hidden="true">/</span>
       <span class="current">Google Cloud Lab</span>
     </nav>
+
+<main>
 
     <div class="hero">
       <div class="hero-tag">
@@ -337,14 +351,14 @@
 
     <div class="framing">
       <div class="framing-block">
-        <div class="framing-heading">My Role</div>
+        <h2 class="framing-heading">My Role</h2>
         <p>
           I wrote the task instructions, scaffolded steps, and grading
           checkpoints that run in a live testing environment.
         </p>
       </div>
       <div class="framing-block">
-        <div class="framing-heading">The Writing Challenge</div>
+        <h2 class="framing-heading">The Writing Challenge</h2>
         <p>
           The core challenge was translating LookML, a domain-specific modeling
           language, into steps precise enough to execute in a live IDE for users
@@ -355,7 +369,7 @@
 
     <div class="white-section">
       <div class="white-inner">
-        <div class="ws-heading">About This Lab</div>
+        <h2 class="ws-heading">About This Lab</h2>
         <p>
           This hands-on lab is part of the
           <strong>Google Cloud Data Analytics Certificate</strong>, a program
@@ -373,34 +387,37 @@
             <div class="screenshot-caption">
               Course Context — Coursera Module Outline
             </div>
-            <img
+            <div class="pan" style="--pan: 560px" role="region" tabindex="0" aria-label="Screenshot of the Coursera module outline"><img
               src="../images/lab-placement.png"
               alt="Coursera module outline showing the lab as a graded assessment in Data modeling in the developer environment"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
             <div class="screenshot-note">
               The lab appears as a graded item in the "Data modeling in the
               developer environment" section of Module 5.
             </div>
           </div>
 
-          <div class="ws-heading" style="margin-top: 0">
+          <h2 class="ws-heading" style="margin-top: 0">
             Lab Tasks — Google Skills Environment
-          </div>
-          <div class="screenshot-block">
+          </h2>
+          <div class="screenshot-block wide-shot">
             <div class="screenshot-caption">Task 2 — Create a data model</div>
-            <img
+            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 2"><img
               src="../images/task2.png"
               alt="Task 2: Create a data model showing step-by-step instructions in the Google Skills timed lab interface"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
           </div>
-          <div class="screenshot-block">
+          <div class="screenshot-block wide-shot">
             <div class="screenshot-caption">
               Task 4 — Define measures and dimensions
             </div>
-            <img
+            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 4"><img
               src="../images/task4.png"
               alt="Task 4: Define measures and dimensions showing LookML code snippet in the Google Skills timed lab interface"
-            />
+            /></div>
+            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
           </div>
           <div class="screenshot-note">
             The lab runs in a timed 90-minute sandbox connected to a live Google
@@ -418,7 +435,7 @@
             "
           >
             View on Coursera
-            <svg
+            <svg aria-hidden="true"
               viewBox="0 0 13 13"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -436,7 +453,9 @@
       </div>
     </div>
 
-    <!-- Modal -->
+    </main>
+
+<!-- Modal -->
     <div
       id="access-modal"
       style="
@@ -461,7 +480,7 @@
       >
         <p
           style="
-            font-size: 0.65rem;
+            font-size: 0.875rem;
             font-weight: 700;
             letter-spacing: 0.16em;
             text-transform: uppercase;
@@ -487,7 +506,7 @@
         </p>
         <p
           style="
-            font-size: 0.93rem;
+            font-size: 1rem;
             color: #444;
             line-height: 1.65;
             margin-bottom: 1.75rem;
@@ -510,7 +529,7 @@
               background: #ffb347;
               color: #2a1800;
               font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.85rem;
+              font-size: 0.875rem;
               font-weight: 700;
               letter-spacing: 0.1em;
               text-transform: uppercase;
@@ -519,7 +538,7 @@
             "
           >
             Continue to Coursera
-            <svg viewBox="0 0 13 13" fill="none" width="12" height="12">
+            <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="12" height="12">
               <path
                 d="M1 12L12 1M12 1H5M12 1V8"
                 stroke="currentColor"
@@ -538,7 +557,7 @@
               border: 1.5px solid #ccc;
               color: #555;
               font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.85rem;
+              font-size: 0.875rem;
               font-weight: 700;
               letter-spacing: 0.1em;
               text-transform: uppercase;
