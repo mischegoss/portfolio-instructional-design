@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RANI documentation chatbot case study — Tamar Auber</title>
+<title>RANI documentation chatbot case study | Tamar Auber</title>
     <link rel="icon" type="image/svg+xml" href="https://mischegoss.github.io/portfolio-tamar-auber/images/favicon.svg" />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -233,11 +233,11 @@
 <div class="framing">
   <div class="framing-block">
     <h2 class="framing-heading">My Role</h2>
-    <p>I owned this project end-to-end: architecture, infrastructure, testing, and iteration.</p>
+    <p>I owned this project from start to finish: the architecture, infrastructure, testing, and updates after launch.</p>
   </div>
   <div class="framing-block">
     <h2 class="framing-heading">Why I Built It This Way</h2>
-    <p>The core decisions were driven by a single requirement: every answer had to come from the documentation and support knowledge base only. No improvisation, no outside sources.</p>
+    <p>I had one rule: every answer had to come from our docs and support articles. No guessing and no outside sources.</p>
   </div>
 </div>
 
@@ -246,45 +246,45 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Problem</h2>
-      <p>Enterprise documentation at scale creates a self-service gap. Users have questions. The answers exist somewhere in the docs. But <em>somewhere</em> isn't good enough when you're trying to resolve a critical issue or find a solution fast.</p>
-      <p>As a result, users were turning to the support team to find answers that existed in the docs. This increased the burden on support staff and pushed resolution times out, sometimes by days. The out-of-the-box solution made it worse: a general-purpose chatbot purchased from a vendor struggled with deeply nested documentation and highly technical language, producing misleading or outright hallucinated answers at a <strong>27% fail rate</strong> even on simple requests. The vendor also had no way to surface the richer step-by-step content in the support knowledge base, leaving a significant portion of available answers unreachable except by contacting support.</p>
+      <p>People had questions, and the answers were somewhere in the docs. But <em>somewhere</em> isn’t good enough when you’re trying to fix a critical issue fast.</p>
+      <p>So people asked the support team instead. That meant more work for support and longer waits for answers, sometimes by days. The chatbot we’d bought from a vendor made it worse. It struggled with deeply nested docs and technical language, and it gave wrong or made-up answers <strong>27% of the time</strong>, even on simple requests. It also couldn’t reach the step-by-step help in our support articles, so the only way to get those answers was to contact support.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">The Constraint That Mattered</h2>
-      <p>It was clear that a general-purpose chatbot wasn't the answer. The consequence of a hallucination — a confident, plausible, wrong answer — can be dire when documentation is aimed at IT professionals working on enterprise systems. A user following bad instructions can break a production workflow and set them back for days.</p>
+      <p>A general-purpose chatbot wasn’t the answer. The worst thing it can do is give you an answer that sounds right and isn’t. Our readers were IT professionals working on enterprise systems. One bad instruction could break a production workflow and set them back for days.</p>
       <div class="ws-callout">
         <div class="ws-callout-label">Design Requirement</div>
-        <p>Every answer had to be grounded strictly in versioned product documentation. No improvisation. No answers from outside the knowledge base.</p>
+        <p>Every answer had to come from the docs for a specific product version. No guessing. No answers from outside the knowledge base.</p>
       </div>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">The Approach</h2>
-      <p>This was the second generation of the chatbot. The original vendor solution never performed well enough to be reliable, so I spent time iterating on and improving it across four product lines before ultimately replacing it entirely. This failed experiment gave me crucial insights into the limitations of the vendor model and the features users actually needed. Then I rebuilt the chatbots from the ground up in Python on Google Cloud. Three custom-built bots ran in production. Before them, I shipped four modified versions of the vendor bot, so seven shipped in total.</p>
-      <p>The custom solution uses a <strong>RAG (retrieval-augmented generation)</strong> architecture, retrieving answers from the actual docs before generating a response, then surfacing inline source citations so users can verify exactly where the answer came from and navigate directly to the relevant page.</p>
-      <p>For deeper troubleshooting, the chatbot connects to the <strong>Zendesk API</strong> to search support articles.</p>
+      <p>This was our second chatbot. I spent time trying to improve the vendor’s version across four product lines, but it was never reliable enough. It did teach me where that kind of tool falls short and what people really needed. So I started over and built my own in Python on Google Cloud. Three custom bots ran in production. Before them, I shipped four modified versions of the vendor bot, so seven shipped in total.</p>
+      <p>My version uses <strong>RAG (retrieval-augmented generation)</strong>. It finds the answer in the docs first, then writes a response. Every answer links to its sources, so you can check where it came from and go straight to the page.</p>
+      <p>For harder problems, it also searches support articles through the <strong>Zendesk API</strong>.</p>
     </div>
 
     <div class="ws-section" id="version-check">
       <h2 class="ws-heading">Checking the Version First</h2>
-      <p>The right steps for one version can be wrong for another. So the version check comes before the answer, and RANI follows the same order every time:</p>
+      <p>The right steps for one version can be wrong for another. So RANI checks the version before it answers, in the same order every time:</p>
       <ol class="logic">
         <li><strong>Start with the reader’s version.</strong> RANI confirms the product and version, then looks for an answer that fits them.</li>
         <li><strong>Fall back to the most recent version.</strong> If nothing covers the reader’s version, RANI uses the most recent content that answers the question.</li>
-        <li><strong>Say which version the answer covers.</strong> The reader knows before they try a step whether it was written for their setup.</li>
+        <li><strong>Say which version the answer covers.</strong> You know if the steps fit your setup before you try them.</li>
       </ol>
       <p>The recording at the top of this page shows all three. The reader is on 8.0, so RANI checks 8.0 first. The most recent support article covers 6.3, so RANI says “In Pro 6.3” at the start of that answer and names the 6.3 article as its source.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">Making It Reliable</h2>
-      <p>Shipping it was one problem. Trusting it was another. I ran adversarial testing to surface failure patterns including edge cases, prompt gaps, and retrieval failures before users could find them. I also implemented a thumbs up/down feedback loop so real usage data could drive continuous improvements after launch.</p>
+      <p>Shipping it was one problem. Trusting it was another. Before launch, I tried to break it, so I could find the edge cases, prompt gaps, and missed answers before our users did. I also added thumbs up and thumbs down buttons, so I could keep improving it with real feedback after launch.</p>
     </div>
 
     <div class="ws-section" id="mockups">
       <h2 class="ws-heading">Content Design Mockups</h2>
-      <p>I also created the prompt and voice for RANI. The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. These mockups use Resolve’s general blue and show the content decisions behind it. I made them for this portfolio in 2026, with sample wording.</p>
+      <p>I also created RANI’s prompt and voice. The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. These mockups use Resolve’s general blue and show the content decisions behind it. I made them for this portfolio in 2026, with sample wording.</p>
       <div class="mock-grid">
         <figure>
           <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions: What is a remote executor, and How do I install RSRemote on Linux."></picture></a>
@@ -315,12 +315,10 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Outcome</h2>
-      <p>Support escalations fell 30% across all four product lines after launch. An escalation is a support ticket filed because the chatbot alone didn't resolve the question. The support team also reported faster knowledge retrieval and higher-quality answers, and chatbot usage nearly doubled.</p>
+      <p>After launch, support escalations fell 30% across all four product lines. An escalation is a support ticket filed because the chatbot alone didn’t resolve the question. The support team also said they found information faster and got better answers. Chatbot usage nearly doubled.</p>
     </div>
 
-    <div class="ws-closing">
-      Good AI documentation tooling takes both writing and engineering. I do both.
-    </div>
+    <div class="ws-closing">Good AI support takes both writing and engineering. I do both.</div>
 
     <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid #ebebeb; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
       <a href="https://youtu.be/AHXfQGmsHgc?si=lMcKM797mDnFhcrE" target="_blank" style="display:inline-flex; align-items:center; gap:0.6rem; background:#6b9fff; color:#080d1a; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.85rem 1.75rem; text-decoration:none;">

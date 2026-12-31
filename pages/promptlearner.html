@@ -609,7 +609,7 @@
               <h3>In the description</h3>
               <ul>
                 <li>
-                  No explicit action and object &mdash; the model has to parse
+                  No explicit action and object, so the model has to parse
                   them
                 </li>
                 <li>
@@ -700,7 +700,7 @@
           <h2>What each part does, and why it matters</h2>
           <p>
             The prompt has five structural jobs. Each one replaces something the
-            old descriptions had left for the model to infer &mdash; and each
+            old descriptions had left for the model to infer, and each
             one targets a specific failure mode that surfaced after the
             migration.
           </p>
@@ -709,7 +709,7 @@
               <span class="num">01</span>
               <div>
                 <div class="item-title">
-                  Role assignment &mdash; the top block
+                  Role assignment: the top block
                 </div>
                 <div class="item-body">
                   Tells the LLM this is an intent description for a routing
@@ -725,7 +725,7 @@
               <span class="num">02</span>
               <div>
                 <div class="item-title">
-                  Staged logic &mdash; Stage 1 validation
+                  Staged logic: Stage 1 validation
                 </div>
                 <div class="item-body">
                   Checks that an intent name, a clear action and object, and
@@ -743,7 +743,7 @@
               <span class="num">03</span>
               <div>
                 <div class="item-title">
-                  Explicit rules &mdash; Rules 1 through 6
+                  Explicit rules: Rules 1 through 6
                 </div>
                 <div class="item-body">
                   Each section of the description gets its own rule: definition,
@@ -760,7 +760,7 @@
               <span class="num">04</span>
               <div>
                 <div class="item-title">
-                  Output format control &mdash; Rule 7
+                  Output format control: Rule 7
                 </div>
                 <div class="item-body">
                   Plain text, fixed section order, no markdown, no preamble.
@@ -775,7 +775,7 @@
               <span class="num">05</span>
               <div>
                 <div class="item-title">
-                  Constraint framing &mdash; woven through the whole prompt
+                  Constraint framing: woven through the whole prompt
                 </div>
                 <div class="item-body">
                   Not a single block. Every rule quietly optimizes for the same
@@ -827,7 +827,7 @@
                 <div class="item-title">What must the output contain?</div>
                 <div class="item-body">
                   Every section, every field, every behavior you care about.
-                  Spell each one out as a rule &mdash; each rule removes a
+                  Spell each one out as a rule. Each rule removes a
                   decision the model would have made alone.
                 </div>
               </div>
@@ -838,8 +838,7 @@
                 <div class="item-title">What is the output format?</div>
                 <div class="item-body">
                   Who or what consumes this downstream? Match that system's
-                  requirements exactly &mdash; plain text, JSON, section order,
-                  all of it.
+                  requirements exactly: plain text, JSON, section order, all of it.
                 </div>
               </div>
             </li>
@@ -859,8 +858,7 @@
           </ol>
           <div class="transfer-note">
             Places this pattern transfers directly: ticket categorization,
-            content tagging, knowledge extraction, routing logic, structured
-            summaries &mdash; anywhere reliable, comparable output matters more
+            content tagging, knowledge extraction, routing logic, structured summaries, and anywhere reliable, comparable output matters more
             than creative variation.
           </div>
         </div>
