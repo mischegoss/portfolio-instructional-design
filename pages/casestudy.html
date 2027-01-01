@@ -238,7 +238,7 @@
       <h2 class="ws-heading">The Problem</h2>
       <p><strong>For the business:</strong> we’d paid for chatbots that couldn’t handle our docs. When people couldn’t find an answer, they asked the support team. That meant more work for support and longer waits, sometimes by days.</p>
       <p><strong>For the people using it:</strong> they were IT professionals, often trying to fix something critical. The chatbot we’d bought sometimes gave misleading or made-up answers, and 27% of its answers were marked as failed. One bad instruction could break a production workflow.</p>
-      <p><strong>For the design:</strong> how might we give people an answer they can check, and be honest when we don’t have one?</p>
+      <p><strong>For the design:</strong> how might we help people solve problems on their own, and be honest when we don’t have the answer?</p>
     </div>
 
     <div class="ws-section">
@@ -260,7 +260,7 @@
 
     <div class="ws-section" id="version-check">
       <h2 class="ws-heading">Decision 1: Know Which Product You Mean</h2>
-      <p>The hardest problem was <strong>disambiguation</strong>, or working out what a question is really about. One of our products is called Insights. When someone asked about Insights, RANI would sometimes bring back the wrong results.</p>
+      <p>The hardest problem was <strong>disambiguation</strong>, or working out what a question is really about. One of our products at the time was called Insights. When someone asked about Insights, RANI would sometimes bring back the wrong results.</p>
       <p>The question alone wasn’t enough, so I used the page as a clue. If you were in the Pro 8.0 docs, RANI started with Pro 8.0. Then it asked you to confirm, because the page you’re on isn’t always the product you’re asking about.</p>
       <div class="mock-grid">
         <figure class="wide side">
@@ -278,11 +278,11 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">Decision 2: Show the Source</h2>
-      <p>An AI answer can sound right and still be wrong. RANI links each part of its answer to the page it came from, so you can check it before you act on it.</p>
+      <p>I wanted people to get to know the docs, not just get one answer. RANI links each part of its answer to the page it came from. You can read more there, and next time you may not need to ask support.</p>
       <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-3-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-3-phone.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></picture></a>
-          <figcaption><strong>Match each claim to a page.</strong> The numbers in the answer match the links below it.</figcaption>
+          <figcaption><strong>Lead people to the docs.</strong> The numbers in the answer match the links below it, so you can go straight to the right page.</figcaption>
         </figure>
         <figure class="wide">
           <a href="../images/rani-mockup-4-expanded.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-4-phone.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></picture></a>
@@ -308,8 +308,8 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">What Stood in the Way</h2>
-      <p><strong>We’d already paid for the old chatbots.</strong> Replacing them was a hard sell. I showed our CTO the numbers: what the chatbots were costing us because they couldn’t handle our docs, and how much we could save.</p>
-      <p><strong>Our docs weren’t ready for AI.</strong> A better chatbot couldn’t fix that on its own. RANI worked well only after we’d added metadata and made other updates to the docs. The content had to change along with the tool.</p>
+      <p><strong>We’d already paid for the old chatbots.</strong> Replacing them was a hard sell. They cost us even more because they couldn’t handle our docs. I showed our CTO the numbers: building our own could cut our monthly vendor costs by more than 80%.</p>
+      <p><strong>Our docs weren’t ready for AI.</strong> A better chatbot couldn’t fix that on its own. RANI worked well only after the docs had metadata and other updates. I automated that work, and <a href="https://tamarauber.com/ragasaurus.html" style="color:#1f5ac8">Ragasaurus</a> is one version of that automation.</p>
     </div>
 
     <div class="ws-section">
