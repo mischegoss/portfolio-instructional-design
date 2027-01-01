@@ -74,7 +74,7 @@
 
   .stat-bar {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     background: rgba(255,255,255,0.06);
     margin: 0 4rem;
@@ -116,7 +116,7 @@
   @media (max-width: 768px) {
     nav, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
     .gif-block, .stat-bar { margin-left: 1.5rem; margin-right: 1.5rem; }
-    .stat-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-bar { grid-template-columns: 1fr; }
     .hero h1 { font-size: 2rem; }
     .framing { grid-template-columns: 1fr; padding: 2rem 1.5rem 0; gap: 2rem; }
   }
@@ -160,6 +160,8 @@
   .mock-grid .side { display: grid; grid-template-columns: subgrid; align-items: center; }
   .mock-grid a { display: block; border: 1px solid #d4dae5; }
   .mock-grid img { display: block; width: 100%; height: auto; }
+  .mock-note { padding: 1rem 1.25rem; background: #eef3fc; border: 1px solid #b9cdf0; }
+  .mock-credit { display: block; margin-top: 0.4rem; color: #4a5264; }
   .mock-grid figcaption { margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
   @media (max-width: 960px) { .mock-grid { grid-template-columns: minmax(0, 560px); justify-content: center; } .mock-grid .side { display: block; } }
   @media (max-width: 400px) { .stat-bar { grid-template-columns: 1fr; } }
@@ -184,16 +186,12 @@
 <main>
 
 <div class="hero">
-  <div class="hero-tag">Case Study · AI / RAG Architecture · Resolve Systems</div>
+  <div class="hero-tag">Case Study · Content Design · AI Assistant · Resolve Systems</div>
   <h1>Building a documentation chatbot<br><span>that actually works</span></h1>
   <div class="meta-row">
     <div class="meta-item">
       <span class="meta-label">Role</span>
-      <span class="meta-value">Technical Writer &amp; DocOps</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Stack</span>
-      <span class="meta-value">Python · Google Cloud · Zendesk API · React</span>
+      <span class="meta-value">Content design, prompt, voice, and build</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">Scope</span>
@@ -211,7 +209,7 @@
  
 </div>
 
-<p class="demo-note" id="demo-description">In this silent recording, a reader in the 8.0 docs asks, “What is a remote executor?” RANI answers from the 8.0 docs and links its sources, then offers to search the support articles. The most recent article covers 6.3, so that answer opens with “In Pro 6.3.”</p>
+<p class="demo-note" id="demo-description">In this recording, a reader in the 8.0 docs asks, “What is a remote executor?” RANI answers from the 8.0 docs and links its sources, then offers to search the support articles. The most recent support article covers 6.3, the last time the remote executor changed. So that answer opens with “In Pro 6.3,” to be transparent about the version while still offering the most recent information.</p>
 
 <div class="stat-bar">
   <div class="stat-cell">
@@ -220,11 +218,7 @@
   </div>
   <div class="stat-cell">
     <div class="stat-number">27%→about 9%</div>
-    <div class="stat-label">Drop in fail rate, from thumbs up/down feedback</div>
-  </div>
-  <div class="stat-cell">
-    <div class="stat-number">3</div>
-    <div class="stat-label">Custom-built RAG chatbots in production</div>
+    <div class="stat-label">Drop in answers people marked as failed</div>
   </div>
   <div class="stat-cell">
     <div class="stat-number">92%</div>
@@ -232,14 +226,11 @@
   </div>
 </div>
 
-<div class="framing">
+<div class="framing" style="grid-template-columns: 1fr">
   <div class="framing-block">
     <h2 class="framing-heading">My Role</h2>
-    <p>I owned this project from start to finish: the architecture, infrastructure, testing, and iteration.</p>
-  </div>
-  <div class="framing-block">
-    <h2 class="framing-heading">Why I Built It This Way</h2>
-    <p>I had one rule: every answer had to come from our docs and support articles. No guessing and no outside sources.</p>
+    <p>I led RANI from start to finish. I made the case for it, wrote its prompt and voice, designed how it answers, built it, and tested it.</p>
+    <p style="margin-top: 1rem">I didn’t do it alone. I worked with a technical writer and an automation engineer, and closely with our customer support team. A UI/UX specialist helped me think through the flow.</p>
   </div>
 </div>
 
@@ -248,79 +239,107 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">The Problem</h2>
-      <p>People had questions, and the answers were somewhere in the docs. But <em>somewhere</em> isn’t good enough when you’re trying to fix a critical issue fast.</p>
-      <p>So people asked the support team instead. That meant more work for support and longer waits for answers, sometimes by days. The chatbot we’d bought from a vendor made it worse. It struggled with deeply nested docs and technical language, and it gave misleading or hallucinated answers, even to simple requests. Its <strong>fail rate was 27%</strong>. It also couldn’t reach the step-by-step help in our support articles, so the only way to get those answers was to contact support.</p>
-    </div>
-
-    <div class="ws-section">
-      <h2 class="ws-heading">The Constraint That Mattered</h2>
-      <p>A general-purpose chatbot wasn’t the answer. The real risk is a hallucination: an answer that sounds right and isn’t. Our readers were IT professionals working on enterprise systems. One bad instruction could break a production workflow and set them back for days.</p>
-      <div class="ws-callout">
-        <div class="ws-callout-label">Design Requirement</div>
-        <p>Every answer had to be grounded in versioned product documentation. No guessing. No answers from outside the knowledge base.</p>
-      </div>
+      <p><strong>For the business:</strong> we’d paid for chatbots that couldn’t handle our docs. When people couldn’t find an answer, they asked the support team. That meant more work for support and longer waits, sometimes by days.</p>
+      <p><strong>For the people using it:</strong> they were IT professionals, often trying to fix something critical. The chatbot we’d bought sometimes gave misleading or made-up answers, and 27% of its answers were marked as failed. One bad instruction could break a production workflow.</p>
+      <p><strong>For the design:</strong> how might we help people solve problems on their own, and be honest when we don’t have the answer?</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">The Approach</h2>
-      <p>This was our second chatbot. I spent time trying to improve the vendor’s version across four product lines, but it was never reliable enough. It did teach me where that kind of tool falls short and what people really needed. So I started over and built my own in Python on Google Cloud. Three custom bots ran in production. Before them, I shipped four modified versions of the vendor bot, so seven shipped in total.</p>
-      <p>My version uses <strong>RAG (retrieval-augmented generation)</strong>. It retrieves relevant content from the docs first, then generates an answer from it. Inline citations link to the sources, so you can check where an answer came from and go straight to the page.</p>
-      <p>For deeper troubleshooting, it searches support articles through the <strong>Zendesk API</strong>.</p>
-    </div>
-
-    <div class="ws-section" id="version-check">
-      <h2 class="ws-heading">Checking the Version First</h2>
-      <p>The right steps for one version can be wrong for another. So RANI checks the version before it answers, in the same order every time:</p>
-      <ol class="logic">
-        <li><strong>Start with the reader’s version.</strong> RANI confirms the product and version, then looks for an answer that fits them.</li>
-        <li><strong>Fall back to the most recent version.</strong> If nothing covers the reader’s version, RANI uses the most recent content that answers the question.</li>
-        <li><strong>Say which version the answer covers.</strong> You know if the steps fit your setup before you try them.</li>
-      </ol>
-      <p>The recording at the top of this page shows all three. The reader is on 8.0, so RANI checks 8.0 first. The most recent support article covers 6.3, so RANI says “In Pro 6.3” at the start of that answer and names the 6.3 article as its source.</p>
-    </div>
-
-    <div class="ws-section">
-      <h2 class="ws-heading">Making It Reliable</h2>
-      <p>Shipping it was one problem. Trusting it was another. Before launch, I ran adversarial tests, which means I tried to break it, to find edge cases, prompt gaps, and retrieval failures before the people using it did. I kept testing after launch, because AI models change quickly and often. People could also give each answer a thumbs up or thumbs down. I tested the answers they voted down and used what I learned to improve RANI.</p>
+      <p>First, I tried to improve the chatbots we had. They were too rigid, and they were never reliable enough. So I built a new one around one rule: every answer had to come from our docs and support articles.</p>
+      <p>RANI uses <strong>RAG (retrieval-augmented generation)</strong>. It finds the right content first, then writes an answer from it. I built it with Python, Google Cloud, React, and the Zendesk API.</p>
+      <p><strong>RANI’s voice is friendly and plain.</strong> Many of our customers had IT teams outside the US, so people came to RANI from many language backgrounds. I wanted the answers to be clear to all of them. I kept adjusting the prompt for tone, format, product names, and plain language.</p>
     </div>
 
     <div class="ws-section" id="mockups">
-      <h2 class="ws-heading">Content Design Mockups</h2>
-      <p>I also created RANI’s prompt and voice. The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. These mockups use Resolve’s general blue and show the content decisions behind it. I made them for this portfolio in 2026, with sample wording.</p>
+      <h2 class="ws-heading">Three Decisions That Shaped RANI</h2>
+      <p>The recording at the top of this page shows the assistant that shipped. It doesn’t show RANI asking you to confirm your product and version. That happened once, when you first opened it on a product’s page. The mockups show that step.</p>
+      <p class="mock-note"><strong>The mockups on this page were originally in Figma. They are recreated for this portfolio.</strong> I made them in 2026 to replicate my process at the time (I no longer have access to the originals). They use sample wording, and the design is more polished than what shipped.</p>
+    </div>
+
+    <div class="ws-section" id="version-check">
+      <h2 class="ws-heading">Decision 1: Know Which Product You Mean</h2>
+      <p>The hardest problem was <strong>disambiguation</strong>, or working out what a question is really about. One of our products at the time was called Insights. When someone asked about Insights, RANI would sometimes bring back the wrong results.</p>
+      <p>The question alone wasn’t enough, so I kept the products completely separate. Each one had its own assistant. I also used the page as a clue. If you opened RANI in the Pro 8.0 docs, it started with Pro 8.0 and asked you to confirm.</p>
       <div class="mock-grid">
-        <figure>
-          <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions: What is a remote executor, and How do I install RSRemote on Linux."></picture></a>
-          <figcaption><strong>Set expectations.</strong> The first screen says what RANI can help with and what it will ask before it answers.</figcaption>
+        <figure class="wide side">
+          <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open in the Actions Pro docs. It introduces itself, then asks: Are you using Actions Pro 8.0? Version 8.0 is already selected, with 8.1, 7.9, and 7.8 as other choices, and a Confirm button. A note says it won’t ask again unless you switch to a different version of the docs."></picture></a>
+          <figcaption><strong>Start with a good guess, then check it.</strong> Someone opens RANI for the first time in the Actions Pro 8.0 docs. RANI has already selected 8.0, then asks them to confirm. That way, the answer is about the product and version they have in mind. It asks only once, unless they switch to a different version of the docs. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
-        <figure>
-          <a href="../images/rani-mockup-2-product-version.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-product-version.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI asking Which product and version do you use, with Actions Pro and version 8.0 selected."></picture></a>
-          <figcaption><strong>Check the setup first.</strong> RANI always confirmed the product and version before it answered. If the best match was for another version, the answer said so.</figcaption>
+      </div>
+      <p style="margin-top:2rem">If you asked about a different product, RANI pointed you to that product’s docs instead of guessing.</p>
+      <div class="mock-grid">
+        <figure class="wide side">
+          <a href="../images/rani-mockup-2-other-product.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-other-product.png" width="1120" height="1620" loading="lazy" alt="Mockup of someone asking the Actions Pro assistant, How do I upgrade Actions Express? RANI says: That’s a question about Actions Express. I only answer from the Actions Pro docs, so you don’t get steps for the wrong product. The Actions Express docs have their own assistant. Ask your question there. A button goes to the Actions Express docs."></picture></a>
+          <figcaption><strong>Send people to the right place.</strong> Someone in the Actions Pro docs asks how to upgrade Actions Express. RANI says that’s a different product and links to the Actions Express docs. Keeping the products completely separate stopped Pro answers from showing up for Actions questions. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
+      </div>
+      <p style="margin-top:2rem">The version matters too. The right steps for one version can be wrong for another, so RANI follows the same order every time:</p>
+      <ol class="logic">
+        <li><strong>Start with your version.</strong> RANI looks for an answer that fits it.</li>
+        <li><strong>Fall back to the most recent version.</strong> If nothing covers yours, RANI uses the most recent content that answers the question. The docs for a new version often covered only what had changed. If the 8.0 docs said nothing about remote executors, the 7.8 steps were probably still right, and our customers generally knew that.</li>
+        <li><strong>Say which version the answer covers.</strong> You know if the steps fit your setup before you try them.</li>
+      </ol>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">Decision 2: Show the Source</h2>
+      <p>I wanted people to get to know the docs, not just get one answer. RANI lists the pages it used under each answer, with links. You can read more there, and next time you may not need to ask support.</p>
+      <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-3-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-3-phone.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></picture></a>
-          <figcaption><strong>Show the source.</strong> Each part of the answer has a number that matches a linked page, so readers can check it before they act on it.</figcaption>
+          <figcaption><strong>Lead people to the docs.</strong> Someone asks what a remote executor is. RANI answers, and the numbers in the answer match the links below it. The links are there to give people more information and show them where to find it in the docs. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
         <figure class="wide">
           <a href="../images/rani-mockup-4-expanded.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-4-phone.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></picture></a>
-          <figcaption><strong>Give long answers room.</strong> The panel expanded both across and down, so a complex answer stayed readable without leaving the page. It was one of the features people praised most.</figcaption>
-        </figure>
-        <figure>
-          <a href="../images/rani-mockup-5-no-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-5-phone.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a reader who says the remote executor is stalled and won’t connect. RANI says: The Actions Pro docs don’t cover this exact problem. Try these resources. It links RSRemote Standalone Installation, RSRemote Troubleshooting, and Common Issues and Log Collection, with a line on what each is for. Then it says: Still stuck? Open a ticket and attach the logs. A button opens a support ticket."></picture></a>
-          <figcaption><strong>Resources first, then support.</strong> RANI always gave the reader resources before it suggested a support ticket. If the docs don’t cover the exact problem, it says so and explains what each page can help with. In the shipped version, questions were also collected and sent to support once a week.</figcaption>
-        </figure>
-        <figure>
-          <a href="../images/rani-mockup-6-feedback.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-6-phone.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></picture></a>
-          <figcaption><strong>Follow a down vote with help.</strong> The sources stay in view. RANI thanks the reader and suggests a support ticket, with no extra questions.</figcaption>
+          <figcaption><strong>Give long answers room.</strong> Someone asks how to install RSRemote on Linux. The answer has a table of requirements and a list of steps, so they make the panel bigger. It expands both across and down, so a complex answer has more room and they don’t have to leave the page. It was one of the features people praised most. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
       </div>
     </div>
 
     <div class="ws-section">
-      <h2 class="ws-heading">The Outcome</h2>
-      <p>After launch, support escalations fell 30% across all four product lines. An escalation is a support ticket filed because the chatbot alone didn’t resolve the question. The support team also reported finding information faster and getting higher-quality answers. Chatbot usage nearly doubled.</p>
+      <h2 class="ws-heading">Decision 3: Say When the Docs Don’t Cover It</h2>
+      <p>This behavior changed as I worked on the prompt. I had to write it carefully so RANI stayed grounded in the docs and didn’t make things up.</p>
+      <p>Sometimes the docs had the answer, but the question didn’t match them closely enough. So I guided RANI to help people reframe the question and try again.</p>
+      <p>When the docs didn’t cover a problem, RANI said so. It always gave you resources first, then suggested a support ticket.</p>
+      <div class="mock-grid">
+        <figure>
+          <a href="../images/rani-mockup-5-no-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-5-phone.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a reader who says the remote executor is stalled and won’t connect. RANI says: The Actions Pro docs don’t cover this exact problem. Try these resources. It links RSRemote Standalone Installation, RSRemote Troubleshooting, and Common Issues and Log Collection, with a line on what each is for. Then it says: Still stuck? Open a ticket and attach the logs. A button opens a support ticket."></picture></a>
+          <figcaption><strong>Be honest, then be useful.</strong> Someone’s remote executor is stalled and won’t connect. The docs don’t cover that exact problem, so RANI says so instead of making something up. It offers three pages to try first, then a support ticket. Questions were also collected and sent to support once a week. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
+        </figure>
+        <figure>
+          <a href="../images/rani-mockup-6-feedback.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-6-phone.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></picture></a>
+          <figcaption><strong>Follow a down vote with help.</strong> Someone gives an answer a thumbs down. RANI thanks them, keeps the sources in view, and suggests a support ticket. I tested the answers people voted down and used what I learned to improve RANI. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
+        </figure>
+      </div>
     </div>
 
-    <div class="ws-closing">Good AI support takes both writing and engineering. I do both.</div>
+    <div class="ws-section">
+      <h2 class="ws-heading">What Stood in the Way</h2>
+      <p><strong>We’d already paid for the old chatbots.</strong> Replacing them was a hard sell. They cost us even more because they couldn’t handle our docs. I showed our CTO the numbers. I estimated that building our own would cut our monthly vendor costs by more than 80%.</p>
+      <p><strong>Our docs weren’t ready for AI.</strong> A better chatbot couldn’t fix that on its own. RANI worked well only after the docs had metadata and other updates. So I built an AI workflow to help add the metadata, and every new article went through it before it reached RANI. <a href="https://tamarauber.com/ragasaurus.html" style="color:#1f5ac8">Ragasaurus</a> is one version of that workflow.</p>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">How I Tested It</h2>
+      <p>I tested RANI at every phase with a set of questions that had known answers. An answer passed only if it was correct and complete. I also tried to break it before launch, to find edge cases and gaps in the prompt.</p>
+      <p>I kept testing after launch. When people gave an answer a thumbs down, I tested that answer and used what I learned to improve RANI.</p>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">The Outcome</h2>
+      <p>The share of answers people marked as failed dropped from 27% with the old chatbot to about 9% with RANI. Support escalations fell 30% across all four product lines. An escalation is a support ticket filed because the chatbot alone didn’t resolve the question. Chatbot usage nearly doubled.</p>
+      <p>The support team also told us they found information faster and got better answers.</p>
+    </div>
+
+    <div class="ws-section">
+      <h2 class="ws-heading">What I’d Do Differently</h2>
+      <p><strong>Learn from the good answers too.</strong> I saved the answers people gave a thumbs down, so I could check them. I’d also save the thumbs up answers, check that they’re correct, and use the best ones as examples to fine-tune the model. A thumbs up means an answer helped someone. It doesn’t prove the answer was right.</p>
+      <p><strong>Automate the tests.</strong> I ran my test questions by hand. I’d run them automatically on a regular schedule, because AI models change often.</p>
+      <p><strong>Polish the interface.</strong> I put function ahead of polish to get RANI working. The bigger panel helped, but the answers themselves could be easier to read. The mockups on this page show where I’d take the design.</p>
+    </div>
+
+    <div class="ws-closing">A good AI answer starts with good content.</div>
 
     <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid #ebebeb; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
       <a href="https://youtu.be/AHXfQGmsHgc?si=lMcKM797mDnFhcrE" target="_blank" style="display:inline-flex; align-items:center; gap:0.6rem; background:#6b9fff; color:#080d1a; font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.85rem 1.75rem; text-decoration:none;">
