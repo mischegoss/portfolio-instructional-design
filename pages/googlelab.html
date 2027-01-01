@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Google Lab | Tamar Auber</title>
+    <title>LookML lab case study | Tamar Auber</title>
+    <meta name="description" content="A case study about writing a hands-on lab that teaches LookML to a general audience in the Google Cloud Data Analytics Certificate." />
     <link rel="icon" href="../favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2" />
@@ -75,6 +76,7 @@
         padding: 3rem 4rem 2.5rem;
         max-width: 960px;
       }
+
       .hero-tag {
         font-size: 0.875rem;
         letter-spacing: 0.15em;
@@ -122,32 +124,7 @@
         font-weight: 500;
       }
 
-      .framing {
-        max-width: 960px;
-        margin: 0 auto 3rem;
-        padding: 3rem 4rem 0;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-      }
-
-      .framing-heading {
-        font-size: 0.875rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #ffb347;
-        margin-bottom: 0.75rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid rgba(255, 179, 71, 0.2);
-      }
-
-      .framing p {
-        font-size: 1rem;
-        line-height: 1.75;
-        color: rgba(255, 255, 255, 0.65);
-      }
-
+      /* White section */
       .white-section {
         background: #fff;
         padding: 3.5rem 0 5rem;
@@ -185,61 +162,14 @@
         font-weight: 600;
       }
 
-      .screenshots {
-        margin-top: 2.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-      }
-      .screenshot-block {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-      }
-
-      .screenshot-caption {
-        font-size: 0.875rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #ffb347;
-        padding: 0.6rem 0.85rem;
-        background: #0f1628;
-        border-top: 2px solid #ffb347;
-      }
-
-      .screenshot-block img {
-        width: 100%;
-        height: auto;
-        display: block;
-        border: 1px solid #e8e8e8;
-        border-top: none;
-      }
-
-      .screenshot-note {
-        font-size: 0.875rem;
-        color: #5b616d;
-        line-height: 1.5;
-        padding: 0.6rem 0.85rem;
-        background: #fafafa;
-        border: 1px solid #e8e8e8;
-        border-top: none;
-      }
-
-      .screenshots-two-up {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        margin-top: 1.5rem;
-      }
-
+      /* CTA */
       .launch-row {
         margin-top: 2.5rem;
         padding-top: 2rem;
         border-top: 1px solid #ebebeb;
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1rem;
         flex-wrap: wrap;
       }
 
@@ -265,9 +195,24 @@
         background: #ffc96e;
         gap: 0.85rem;
       }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
       .launch-btn svg {
         width: 13px;
         height: 13px;
+      }
+      .launch-note {
+        font-size: 0.875rem;
+        color: #5b616d;
+        letter-spacing: 0.03em;
       }
 
       @media (max-width: 768px) {
@@ -279,15 +224,27 @@
         .white-inner {
           padding: 0 1.5rem;
         }
-        .framing {
-          grid-template-columns: 1fr;
-          padding: 2rem 1.5rem 0;
-          gap: 2rem;
-        }
-        .screenshots-two-up {
-          grid-template-columns: 1fr;
-        }
       }
+
+      /* Lists */
+      .white-section ul {
+        margin: 0 0 1rem 1.2rem;
+      }
+      .white-section li {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+    
+      /* Docs site page */
+      .ws-heading { color: #8f5500; }
+      .white-section a { color: #0050c7; }
+      .shot { width: min(1180px, calc(100vw - 3rem)); margin: 1.5rem 0 2.75rem 50%; transform: translateX(-50%); }
+      .shot a { display: block; border: 1px solid #d4dae5; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { max-width: 656px; margin-left: auto; margin-right: auto; margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
+      .shot.phone { width: min(390px, calc(100vw - 3rem)); }
     
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
 
@@ -300,14 +257,20 @@
   @media (min-width: 1000px) {
     .wide-shot { width: min(1100px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
   }
-  .framing { grid-template-columns: 1fr; gap: 1.75rem; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; }
-  .framing a { color: #4ecfa0; }
-  .decision-list a { color: #0b7350; font-weight: 600; }
+
+      .ws-sub { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: #111; margin: 2.5rem 0 0.75rem; }
+      .note { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: #f4f7ff; border: 1px solid #c9d8f5; }
+      .white-section .note p { margin: 0; }
+      .ws-closing { font-family: "Barlow Condensed", sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: #0f1628; border-left: 3px solid #ffb347; padding: 0.75rem 1.25rem; background: #fdf6ec; margin-top: 2.5rem; }
+
+      .shot.mid { width: min(830px, calc(100vw - 3rem)); }
+      .shot.narrow { width: min(590px, calc(100vw - 3rem)); }
+      .white-section a.launch-btn { color: #2a1800; }
 </style>
   </head>
   <body>
     <nav aria-label="Breadcrumb">
-      <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
+      <a href="https://tamarauber.com/">
         <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13 7H1M6 2L1 7l5 5"
@@ -320,227 +283,67 @@
         Portfolio
       </a>
       <span class="divider" aria-hidden="true">/</span>
-      <span class="current">Google Cloud Lab</span>
+      <span class="current" aria-current="page">LookML Lab</span>
     </nav>
 
-<main>
+  <main>
 
     <div class="hero">
-      <div class="hero-tag">
-        Hands-On Lab · Google Cloud · Google Career Certificates
-      </div>
-      <h1>Model Dimensions and<br /><span>Measures Using LookML</span></h1>
+      <div class="hero-tag">Case Study · Technical Writing · Hands-On Lab · Google Cloud</div>
+      <h1>Model dimensions and measures<br /><span>using LookML</span></h1>
       <div class="meta-row">
-        <div class="meta-item">
-          <span class="meta-label">Program</span>
-          <span class="meta-value"
-            >Google Cloud Data Analytics Certificate</span
-          >
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Platform</span>
-          <span class="meta-value">Coursera · Google Skills</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Format</span>
-          <span class="meta-value">Timed, graded, hands-on lab</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label">Role</span>
-          <span class="meta-value"
-            >Technical Content Writer (via Synergis)</span
-          >
-        </div>
-      </div>
-    </div>
-
-    <div class="framing">
-      <div class="framing-block">
-        <h2 class="framing-heading">My Role</h2>
-        <p>I wrote the task instructions, the steps, and the grading checkpoints. They run in a live testing environment.</p>
-      </div>
-      <div class="framing-block">
-        <h2 class="framing-heading">The Writing Challenge</h2>
-        <p>LookML is a domain-specific language for modeling data in Looker. I had to turn it into steps that anyone in the course could follow in a live IDE, whatever their level.</p>
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Technical writing, build, and testing</span></div>
+        <div class="meta-item"><span class="meta-label">Program</span><span class="meta-value">Google Cloud Data Analytics Certificate</span></div>
+        <div class="meta-item"><span class="meta-label">Platform</span><span class="meta-value">Coursera and Google Skills</span></div>
+        <div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Six graded tasks in 90 minutes</span></div>
       </div>
     </div>
 
     <div class="white-section">
       <div class="white-inner">
-        <h2 class="ws-heading">About This Lab</h2>
-        <p>This hands-on lab is part of the <strong>Google Cloud Data Analytics Certificate</strong>, offered through Coursera and Google Skills.</p>
-        <p>Learners work in the Looker IDE, the same tool they’ll use on the job. They have 90 minutes to complete the LookML tasks, and the lab is scored out of 100 points.</p>
+        <figure class="shot">
+          <a href="../images/task2.png"><picture><source media="(max-width: 600px)" srcset="../images/task2-phone.png" width="1320" height="1150" /><img src="../images/task2.png" width="2816" height="1410" alt="Task 2, Create a data model, in Google Skills. Five numbered steps are in the middle, a 90-minute timer is on the left, and the list of six tasks is on the right." /></picture></a>
+          <figcaption><strong>The lab in Google Skills.</strong> The steps are in the middle, next to the timer, the score, and a list of all six tasks.</figcaption>
+        </figure>
+        <h2 class="ws-heading">My Role</h2>
+        <p>I wrote the task instructions, the steps, and the grading checkpoints. They run in a live environment.</p>
+        <p>It’s one of 15 hands-on labs I built and tested for the program, as a technical content writer at Google (via Synergis).</p>
+        <h2 class="ws-heading">The Problem</h2>
+        <p><strong>For the program:</strong> the certificate teaches data analytics to a general audience. People come to it with different levels of experience.</p>
+        <p><strong>For the people using it:</strong> LookML is the language used to model data in Looker. They had to learn it while working in a live IDE (integrated development environment), the tool where the code is written.</p>
+        <p><strong>For the design:</strong> how might we help anyone in the course write LookML in the real tool, whatever their level?</p>
+        <h2 class="ws-heading">The Approach</h2>
+        <p>People practice in the Looker IDE, the same tool they’ll use on the job. They have 90 minutes to complete six tasks, and the lab is scored out of 100 points.</p>
+        <p>The lab comes after a video and two readings, so people learn the idea before they try it.</p>
+        <figure class="shot narrow">
+          <a href="../images/lab-placement.png"><img src="../images/lab-placement.png" width="1236" height="1058" loading="lazy" alt="The Data modeling in the developer environment section on Coursera. A video and two readings come first, then the graded lab, then another video and a practice test." /></a>
+          <figcaption><strong>Where it fits.</strong> The lab is a graded item in Module 5, in the section on data modeling.</figcaption>
+        </figure>
+        <h2 class="ws-heading">Three Decisions That Shaped the Lab</h2>
+        <h3 class="ws-sub">Decision 1: Make Each Step Small</h3>
+        <p>Each step is one or two short actions. The names of buttons, fields, and files are in bold, and they match what’s on the screen. You can see this in Task 2, at the top of this page.</p>
+        <p>After the steps, the lab shows what the file should look like. People can compare it with their own before they move on.</p>
+        <h3 class="ws-sub">Decision 2: Explain the Term, Then Use It</h3>
+        <p>Task 4 starts with two words people need: <strong>dimensions</strong> categorize data, and <strong>measures</strong> quantify it. Then they add a measure to the file themselves.</p>
+        <figure class="shot ">
+          <a href="../images/task4.png"><picture><source media="(max-width: 600px)" srcset="../images/task4-phone.png" width="1320" height="1158" /><img src="../images/task4.png" width="2824" height="1418" loading="lazy" alt="Task 4, Define measures and dimensions. An introduction explains both terms. Step 1 says to click on line 100. Step 2 gives a short LookML snippet for a measure called total_revenue." /></picture></a>
+          <figcaption><strong>Say exactly where the code goes.</strong> The steps name the file and the line, and give a short snippet to add.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 3: Show Progress Along the Way</h3>
+        <p>Each task is scored automatically. The score at the top right goes up as people finish each step correctly, so they know if it worked before they go on.</p>
 
-        <div class="screenshots">
-          <div class="screenshot-block">
-            <div class="screenshot-caption">Course context: Coursera module outline</div>
-            <div class="pan" style="--pan: 560px" role="region" tabindex="0" aria-label="Screenshot of the Coursera module outline"><img
-              src="../images/lab-placement.png"
-              alt="Coursera module outline showing the lab as a graded assessment in Data modeling in the developer environment"
-            /></div>
-            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
-            <div class="screenshot-note">The lab is a graded item in Module 5, in the “Data modeling in the developer environment” section.</div>
-          </div>
-
-          <h2 class="ws-heading" style="margin-top: 0">Lab Tasks in Google Skills</h2>
-          <div class="screenshot-block wide-shot">
-            <div class="screenshot-caption">Task 2: Create a data model</div>
-            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 2"><img
-              src="../images/task2.png"
-              alt="Task 2: Create a data model showing step-by-step instructions in the Google Skills timed lab interface"
-            /></div>
-            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
-          </div>
-          <div class="screenshot-block wide-shot">
-            <div class="screenshot-caption">Task 4: Define measures and dimensions</div>
-            <div class="pan" style="--pan: 1000px" role="region" tabindex="0" aria-label="Screenshot of lab task 4"><img
-              src="../images/task4.png"
-              alt="Task 4: Define measures and dimensions showing LookML code snippet in the Google Skills timed lab interface"
-            /></div>
-            <p class="pan-hint">Swipe sideways to see the whole screen.</p>
-          </div>
-          <div class="screenshot-note">The lab runs in a timed sandbox connected to a live Google Cloud console. Each task is scored automatically, and the score at the top right goes up as learners finish each step correctly.</div>
-        </div>
+        <div class="ws-closing">People learn a new language by using it, one clear step at a time.</div>
 
         <div class="launch-row">
-          <button
-            class="launch-btn"
-            onclick="
-              document.getElementById('access-modal').style.display = 'flex'
-            "
-          >
-            View on Coursera
-            <svg aria-hidden="true"
-              viewBox="0 0 13 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M1 12L12 1M12 1H5M12 1V8"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    </main>
-
-<!-- Modal -->
-    <div
-      id="access-modal"
-      style="
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 1000;
-        align-items: center;
-        justify-content: center;
-        padding: 1.5rem;
-      "
-    >
-      <div
-        style="
-          background: #fff;
-          max-width: 480px;
-          width: 100%;
-          padding: 2rem;
-          position: relative;
-        "
-      >
-        <p
-          style="
-            font-size: 0.875rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #ffb347;
-            margin-bottom: 0.75rem;
-          "
-        >
-          Access Note
-        </p>
-        <p
-          style="
-            font-size: 1rem;
-            color: #0f1628;
-            font-weight: 600;
-            line-height: 1.4;
-            margin-bottom: 1rem;
-            font-family: 'Barlow Condensed', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-          "
-        >
-          Enrollment Required
-        </p>
-        <p
-          style="
-            font-size: 1rem;
-            color: #444;
-            line-height: 1.65;
-            margin-bottom: 1.75rem;
-          "
-        >You need to enroll in the Google Cloud Data Analytics Certificate to open the full lab.</p>
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap">
-          <a
-            href="https://www.coursera.org/learn/the-power-of-storytelling-how-to-visualize-data-in-the-cloud/home/module/5"
-            target="_blank"
-            onclick="
-              document.getElementById('access-modal').style.display = 'none'
-            "
-            style="
-              display: inline-flex;
-              align-items: center;
-              gap: 0.5rem;
-              background: #ffb347;
-              color: #2a1800;
-              font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.875rem;
-              font-weight: 700;
-              letter-spacing: 0.1em;
-              text-transform: uppercase;
-              padding: 0.75rem 1.25rem;
-              text-decoration: none;
-            "
-          >
-            Continue to Coursera
-            <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="12" height="12">
-              <path
-                d="M1 12L12 1M12 1H5M12 1V8"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+          <a class="launch-btn" href="https://www.coursera.org/learn/the-power-of-storytelling-how-to-visualize-data-in-the-cloud/home/module/5" target="_blank" rel="noopener">View on Coursera
+            <svg aria-hidden="true" viewBox="0 0 13 13" fill="none"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </a>
-          <button
-            onclick="
-              document.getElementById('access-modal').style.display = 'none'
-            "
-            style="
-              background: transparent;
-              border: 1.5px solid #ccc;
-              color: #555;
-              font-family: 'Barlow Condensed', sans-serif;
-              font-size: 0.875rem;
-              font-weight: 700;
-              letter-spacing: 0.1em;
-              text-transform: uppercase;
-              padding: 0.75rem 1.25rem;
-              cursor: pointer;
-            "
-          >
-            Go Back
-          </button>
+          <span class="launch-note">You need to enroll in the certificate to open the full lab.</span>
         </div>
+
       </div>
     </div>
+  </main>
+
   </body>
 </html>

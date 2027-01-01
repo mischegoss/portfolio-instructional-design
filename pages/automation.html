@@ -1,249 +1,370 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Automation Enablement Module | Tamar Auber</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Identify Automation Opportunities case study | Tamar Auber</title>
+    <meta name="description" content="A case study about a walkthrough that helps presales customers define their need for automation and leave with a form they can use." />
     <link rel="icon" href="../favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2" />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  body {
-    background: #080d1a;
-    color: #fff;
-    font-family: 'Barlow', sans-serif;
-    min-height: 100vh;
-  }
+      body {
+        background: #080d1a;
+        color: #fff;
+        font-family: 'Barlow', sans-serif;
+        min-height: 100vh;
+      }
 
-  nav {
-    padding: 1.5rem 4rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
+      nav {
+        padding: 1.5rem 4rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
 
-  nav a {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: rgba(255,255,255,0.45);
-    text-decoration: none;
-    font-size: 0.875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 600;
-    transition: color 0.2s;
-  }
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
 
-  nav a:hover { color: #4ecfa0; }
-  nav a svg { width: 13px; height: 13px; transition: transform 0.2s; }
-  nav a:hover svg { transform: translateX(-3px); }
-  nav .divider { color: rgba(255,255,255,0.15); font-size: 0.875rem; }
-  nav .current { color: rgba(255,255,255,0.6); font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; }
+      nav a:hover {
+        color: #4ecfa0;
+      }
+      nav a svg {
+        width: 13px;
+        height: 13px;
+        transition: transform 0.2s;
+      }
+      nav a:hover svg {
+        transform: translateX(-3px);
+      }
+      nav .divider {
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 0.875rem;
+      }
+      nav .current {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 400;
+      }
 
-  .hero { padding: 3rem 4rem 2.5rem; max-width: 960px; }
-  .hero-tag { font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: #4ecfa0; margin-bottom: 0.75rem; font-weight: 600; }
-  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.05; margin-bottom: 1.5rem; }
-  .hero h1 span { color: #4ecfa0; }
+      .hero {
+        padding: 3rem 4rem 2.5rem;
+        max-width: 960px;
+      }
 
-  .meta-row { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
-  .meta-label { font-size: 0.875rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); font-weight: 600; }
-  .meta-value { font-size: 1rem; color: rgba(255,255,255,0.8); font-weight: 500; }
+      .hero-tag {
+        font-size: 0.875rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #4ecfa0;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 span {
+        color: #4ecfa0;
+      }
 
-  /* Framing */
-  .framing {
-    max-width: 960px;
-    margin: 0 auto 3rem;
-    padding: 3rem 4rem 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .meta-label {
+        font-size: 0.875rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 600;
+      }
+      .meta-value {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
 
-  .framing-heading {
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #4ecfa0;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(78,207,160,0.2);
-  }
+      /* White section */
+      .white-section {
+        background: #fff;
+        padding: 3.5rem 0 5rem;
+      }
+      .white-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
 
-  .framing p {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: rgba(255,255,255,0.65);
-  }
+      .ws-heading {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0b7350;
+        margin-bottom: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .ws-heading:first-child {
+        margin-top: 0;
+      }
 
-  /* White section */
-  .white-section { background: #fff; padding: 3.5rem 0 5rem; }
-  .white-inner { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
+      .white-section p {
+        font-size: 1rem;
+        line-height: 1.78;
+        color: #333;
+        margin-bottom: 0.9rem;
+      }
+      .white-section p:last-child {
+        margin-bottom: 0;
+      }
+      .white-section strong {
+        color: #111;
+        font-weight: 600;
+      }
 
-  .ws-heading { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0b7350; margin-bottom: 0.85rem; margin-top: 1.75rem; }
-  .ws-heading:first-child { margin-top: 0; }
+      /* CTA */
+      .launch-row {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid #ebebeb;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
 
-  .white-section p { font-size: 1rem; line-height: 1.78; color: #333; margin-bottom: 0.9rem; }
-  .white-section p:last-child { margin-bottom: 0; }
-  .white-section strong { color: #111; font-weight: 600; }
+      .launch-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: #4ecfa0;
+        color: #042e1e;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          gap 0.2s;
+      }
 
-  .decision-list { list-style: none; margin: 0.5rem 0 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-  .decision-list li { font-size: 1rem; color: #333; line-height: 1.65; padding-left: 1.1rem; position: relative; }
-  .decision-list li::before { content: '–'; position: absolute; left: 0; color: #4ecfa0; font-weight: 700; }
-  .decision-list li strong { color: #111; font-weight: 600; }
+      .launch-btn:hover {
+        background: #6eddb5;
+        gap: 0.85rem;
+      }
+      .launch-btn.secondary {
+        background: transparent;
+        border: 1.5px solid #ccc;
+        color: #555;
+      }
+      .launch-btn.secondary:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        color: #333;
+      }
+      .launch-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+      .launch-note {
+        font-size: 0.875rem;
+        color: #5b616d;
+        letter-spacing: 0.03em;
+      }
 
-  .launch-row {
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid #ebebeb;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-  }
+      @media (max-width: 768px) {
+        nav,
+        .hero {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+        .white-inner {
+          padding: 0 1.5rem;
+        }
+      }
 
-  .launch-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: #4ecfa0;
-    color: #042e1e;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.85rem 1.75rem;
-    text-decoration: none;
-    transition: background 0.2s, gap 0.2s;
-  }
-
-  .launch-btn:hover { background: #6eddb5; gap: 0.85rem; }
-  .launch-btn svg { width: 13px; height: 13px; }
-  .launch-note { font-size: 0.875rem; color: #5b616d; letter-spacing: 0.03em; }
-
-  @media (max-width: 768px) {
-    nav, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .white-inner { padding: 0 1.5rem; }
-    .framing { grid-template-columns: 1fr; padding: 2rem 1.5rem 0; gap: 2rem; }
-  }
-
+      /* Lists */
+      .white-section ul {
+        margin: 0 0 1rem 1.2rem;
+      }
+      .white-section li {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 0.4rem;
+      }
+    
+      /* Docs site page */
+      .ws-heading { color: #0b7350; }
+      .white-section a { color: #0050c7; }
+      .shot { width: min(1180px, calc(100vw - 3rem)); margin: 1.5rem 0 2.75rem 50%; transform: translateX(-50%); }
+      .shot a { display: block; border: 1px solid #d4dae5; }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { max-width: 656px; margin-left: auto; margin-right: auto; margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
+      .shot.phone { width: min(390px, calc(100vw - 3rem)); }
+    
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
-  #demo-modal { margin: auto; border: 0; max-width: 480px; width: calc(100% - 3rem); padding: 2rem; background: #fff; }
-  #demo-modal::backdrop { background: rgba(0,0,0,0.7); }
-  .framing { grid-template-columns: 1fr; gap: 1.75rem; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; }
-  .framing a { color: #4ecfa0; }
-  .decision-list a { color: #0b7350; font-weight: 600; }
+
+  .pan { overflow-x: auto; }
+  .pan-hint { display: none; }
+  @media (max-width: 720px) {
+    .pan img { width: var(--pan, 1000px) !important; max-width: none !important; }
+    .pan-hint { display: block; font-size: 0.875rem; color: #5b616d; margin: 0.5rem 0 0; }
+  }
+  @media (min-width: 1000px) {
+    .wide-shot { width: min(1100px, calc(100vw - 6rem)); margin-left: 50%; transform: translateX(-50%); }
+  }
+
+      .ws-sub { font-size: 1.2rem; font-weight: 600; line-height: 1.4; color: #111; margin: 2.5rem 0 0.75rem; }
+      .note { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: #f4f7ff; border: 1px solid #c9d8f5; }
+      .white-section .note p { margin: 0; }
+      .ws-closing { font-family: "Barlow Condensed", sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.4; color: #0f1628; border-left: 3px solid #4ecfa0; padding: 0.75rem 1.25rem; background: #f1fbf7; margin-top: 2.5rem; }
+
+      .shot.mid { width: min(830px, calc(100vw - 3rem)); }
+      .shot.narrow { width: min(590px, calc(100vw - 3rem)); }
+      .white-section a.launch-btn { color: #042e1e; }
 </style>
-</head>
-<body>
-
-<nav aria-label="Breadcrumb">
-  <a href="https://mischegoss.github.io/portfolio-tamar-auber/">
-    <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M13 7H1M6 2L1 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    Portfolio
-  </a>
-  <span class="divider" aria-hidden="true">/</span>
-  <span class="current">Automation Enablement Module</span>
-</nav>
-
-<main>
-
-<div class="hero">
-  <div class="hero-tag">eLearning Module · Change Enablement · Resolve Systems</div>
-  <h1>Identify Automation<br><span>Opportunities</span></h1>
-  <div class="meta-row">
-    <div class="meta-item">
-      <span class="meta-label">Format</span>
-      <span class="meta-value">Interactive eLearning Module</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Audience</span>
-      <span class="meta-value">IT Teams · Business Unit Champions</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Tools</span>
-      <span class="meta-value">Custom LMS · Embedded AI Assistant</span>
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Role</span>
-      <span class="meta-value">Instructional Designer · Developer</span>
-    </div>
-  </div>
-</div>
-
-<div class="framing">
-  <div class="framing-block">
-    <h2 class="framing-heading">My Role</h2>
-    <p>I designed and built this module, including the instructional design and the interactive assessment, and I integrated the AI assistant.</p>
-    <p style="margin-top:0.9rem">It runs in a custom learning management system (LMS), which I built as part of <a href="https://tamarauber.com/docs-site.html">the documentation sites</a> I launched at Resolve.</p>
-  </div>
-  <div class="framing-block">
-    <h2 class="framing-heading">The Design Challenge</h2>
-    <p>To start automating, teams need confidence more than technical knowledge. I designed every part of this module to build it.</p>
-  </div>
-</div>
-
-<div class="white-section">
-  <div class="white-inner">
-
-    <h2 class="ws-heading">About This Module</h2>
-    <p>This is the first module in Resolve’s automation learning program. It helps IT teams go from thinking about automation to taking a first step.</p>
-
-    <h2 class="ws-heading">Design Decisions</h2>
-    <ul class="decision-list">
-      <li><strong>One example, start to finish.</strong> Learners follow the Automatable persona through the whole module, so they can see an idea become a real automation.</li>
-      <li><strong>Start small.</strong> The steps are Choose, Define Success, Measure, and Celebrate. The goal is one automation that works. It builds trust, and the team can do it again.</li>
-      <li><strong>Decide what success looks like first.</strong> Learners set a goal they can measure at the start. They know when they’re done, and they have results to share with their leaders.</li>
-      <li><strong>A form that does some of the work.</strong> It guides learners step by step. They can save it as a PDF and share it with the people who make decisions.</li>
-      <li><strong>Help on the page.</strong> <a href="casestudy.html">RANI</a>, the AI assistant I built, is inside the module, so learners can ask a question without leaving.</li>
-    </ul>
-
-    <h2 class="ws-heading">Measuring Success</h2>
-    <p>The goal is confidence, so success means more people starting real automation work. Here’s what I’d track:</p>
-    <ul class="decision-list">
-      <li><strong>Completion.</strong> Learners finish the form with a task and a way to measure success.</li>
-      <li><strong>Follow-through.</strong> Their plans become an approved first automation.</li>
-      <li><strong>Confidence.</strong> Learners rate how confident they are at spotting automation opportunities, before and after the module.</li>
-    </ul>
-
-    <div class="launch-row">
-      <button class="launch-btn" onclick="document.getElementById('demo-modal').showModal()">
-        Launch Live Module
-        <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </head>
+  <body>
+    <nav aria-label="Breadcrumb">
+      <a href="https://tamarauber.com/">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13 7H1M6 2L1 7l5 5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
-      </button>
-    </div>
-
-  </div>
-</div>
-
-</main>
-
-<!-- Modal -->
-<dialog id="demo-modal" aria-labelledby="demo-modal-title">
-    <p style="font-size:0.875rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#0b7350; margin-bottom:0.75rem;">Demo Version Note</p>
-    <h2 id="demo-modal-title" style="font-size:1rem; color:#0f1628; font-weight:600; line-height:1.4; margin-bottom:1rem; font-family:'Barlow Condensed', sans-serif; text-transform:uppercase; letter-spacing:0.03em;">This is a standalone preview</h2>
-    <p style="font-size:1rem; color:#444; line-height:1.65; margin-bottom:1.75rem;">The links inside the module don’t work here. The AI assistant and the document download are only in the full course.</p>
-    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-      <a href="https://resolve-io.github.io/automation-identify/#/" target="_blank" onclick="document.getElementById('demo-modal').close()" style="display:inline-flex; align-items:center; gap:0.5rem; background:#4ecfa0; color:#042e1e; font-family:'Barlow Condensed',sans-serif; font-size:0.875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; text-decoration:none;">
-        Continue to Demo
-        <svg aria-hidden="true" viewBox="0 0 13 13" fill="none" width="12" height="12"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Portfolio
       </a>
-      <button onclick="document.getElementById('demo-modal').close()" style="background:transparent; border:1.5px solid #ccc; color:#555; font-family:'Barlow Condensed',sans-serif; font-size:0.875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.75rem 1.25rem; cursor:pointer;">
-        Go Back
-      </button>
-    </div>
-  </dialog>
+      <span class="divider" aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Identify Automation Opportunities</span>
+    </nav>
 
-</body>
+  <main>
+
+    <div class="hero">
+      <div class="hero-tag">Case Study · Learning Design · Resolve Systems</div>
+      <h1>Identify automation opportunities<br /><span>and leave with a plan</span></h1>
+      <div class="meta-row">
+        <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Instructional design and build</span></div>
+        <div class="meta-item"><span class="meta-label">Audience</span><span class="meta-value">Presales customers</span></div>
+        <div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Interactive module with a form</span></div>
+        <div class="meta-item"><span class="meta-label">Beta</span><span class="meta-value">10 people</span></div>
+      </div>
+    </div>
+
+    <div class="white-section">
+      <div class="white-inner">
+        <figure class="shot ">
+          <a href="../images/blueprint-course.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-course-phone.png" width="780" height="1606" /><img src="../images/blueprint-course.png" width="2560" height="2030" alt="The opening of the Identify Automation Opportunities module. Under the title is a list called What Makes a Good First Automation, starting with: a frequent, time-consuming process that follows consistent steps." /></picture></a>
+          <figcaption><strong>The module.</strong> It opens with what makes a good first automation.</figcaption>
+        </figure>
+        <h2 class="ws-heading">My Role</h2>
+        <p>I designed and built this module, including the instructional design and the interactive form. I also added RANI, the AI assistant I built.</p>
+        <p>It runs in a custom learning management system (LMS). I built the LMS as part of <a href="https://tamarauber.com/docs-site.html">the documentation sites</a> I launched at Resolve.</p>
+        <h2 class="ws-heading">The Problem</h2>
+        <p><strong>For the people using it:</strong> they were presales customers, and they needed help defining their need for automation.</p>
+        <p><strong>For the course:</strong> reading wasn’t enough. It had to be a walkthrough, and people had to finish with something they could use.</p>
+        <p><strong>For the design:</strong> how might we help people work out what to automate first, and give them something to bring to the sales team?</p>
+        <h2 class="ws-heading">The Approach</h2>
+        <p>This module is part of Resolve’s Service Blueprinting course. The information people needed was scattered, so I turned it into one guided form and built the walkthrough around it.</p>
+        <p>I tested the course in a beta with 10 people.</p>
+        <h2 class="ws-heading">Four Decisions That Shaped the Module</h2>
+        <h3 class="ws-sub">Decision 1: End With Something People Can Use</h3>
+        <p>The form is the deliverable. People fill it in as they learn, then print it or send it, and use it to work with the sales team.</p>
+        <figure class="shot narrow">
+          <a href="../images/blueprint-form.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-form-phone.png" width="780" height="2251" /><img src="../images/blueprint-form.png" width="1180" height="2064" loading="lazy" alt="The Identify Automation Potential form. It asks how frequently the task is performed and how many times it is completed each month, with five choices for each." /></picture></a>
+          <figcaption><strong>Ask questions people can answer.</strong> The form asks how often a task happens, how long it takes, and how often mistakes happen. The answers help show if the task is a good one to automate.</figcaption>
+        </figure>
+        <figure class="shot narrow">
+          <a href="../images/blueprint-download.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-download-phone.png" width="780" height="1030" /><img src="../images/blueprint-download.png" width="1180" height="824" loading="lazy" alt="The end of the form, called Download Your Worksheet, with an email field and a Download Worksheet button." /></picture></a>
+          <figcaption><strong>Take it with you.</strong> The last step is a worksheet to download and share.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 2: Follow One Example From Start to Finish</h3>
+        <p>People follow a company called Automatable through the whole module, so they can see an idea become a real automation.</p>
+        <figure class="shot mid">
+          <a href="../images/blueprint-story.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-story-phone.png" width="780" height="1558" /><img src="../images/blueprint-story.png" width="1660" height="1726" loading="lazy" alt="The section called Automatable’s Story: The Start Small, Think Big Approach, with a short introduction and a video." /></picture></a>
+          <figcaption><strong>Show it first.</strong> A short video tells Automatable’s story before people try the steps themselves.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 3: Start Small</h3>
+        <p>There are four steps: choose, define success, measure, and celebrate. The goal is one automation that works. It builds trust, and the team can do it again.</p>
+        <p>People set a goal they can measure before they start. They know when they’re done, and they have results to share with their leaders.</p>
+        <figure class="shot mid">
+          <a href="../images/blueprint-steps.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-steps-phone.png" width="780" height="2066" /><img src="../images/blueprint-steps.png" width="1660" height="1422" loading="lazy" alt="The first two steps. Step 1, Choose a Process that Matters for the Team, lists what to look for. Step 2, Define Success Criteria, lists goals to set, such as time saved." /></picture></a>
+          <figcaption><strong>Decide what success looks like early.</strong> It’s step 2, right after choosing a process.</figcaption>
+        </figure>
+        <h3 class="ws-sub">Decision 4: Put Help on the Page</h3>
+        <p><a href="https://mischegoss.github.io/portfolio-instructional-design/pages/casestudy.html">RANI</a> is inside the module, so people can ask a question without leaving.</p>
+        <figure class="shot mid">
+          <a href="../images/blueprint-help.png"><picture><source media="(max-width: 600px)" srcset="../images/blueprint-help-phone.png" width="780" height="1544" /><img src="../images/blueprint-help.png" width="1660" height="1016" loading="lazy" alt="The Need help section. It introduces RANI, the AI assistant, and suggests five questions, such as: How do I calculate my monthly error rate?" /></picture></a>
+          <figcaption><strong>Show people what to ask.</strong> The sample questions match the parts of the form where someone might need help.</figcaption>
+        </figure>
+        <h2 class="ws-heading">How I’d Measure Success</h2>
+        <p>The goal is confidence, so success means more people starting real automation work. Here’s what I’d track:</p>
+        <ul>
+          <li><strong>Completion.</strong> People finish the form with a task and a way to measure success.</li>
+          <li><strong>Follow-through.</strong> Their plans become an approved first automation.</li>
+          <li><strong>Confidence.</strong> People rate how confident they are at spotting automation opportunities, before and after the module.</li>
+        </ul>
+
+        <div class="ws-closing">Start with one task, and leave with something you can use.</div>
+
+        <div class="launch-row">
+          <a class="launch-btn" href="https://resolve-io.github.io/automation-identify/#/" target="_blank" rel="noopener">Open the Module
+            <svg aria-hidden="true" viewBox="0 0 13 13" fill="none"><path d="M1 12L12 1M12 1H5M12 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <span class="launch-note">This is a standalone copy. The AI assistant and the form download work only in the full course.</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  </body>
 </html>
