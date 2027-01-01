@@ -245,6 +245,7 @@
       <h2 class="ws-heading">The Approach</h2>
       <p>First, I tried to improve the chatbots we had. They were too rigid, and they were never reliable enough. So I built a new one around one rule: every answer had to come from our docs and support articles.</p>
       <p>RANI uses <strong>RAG (retrieval-augmented generation)</strong>. It finds the right content first, then writes an answer from it. I built it with Python, Google Cloud, React, and the Zendesk API.</p>
+      <p><strong>RANI’s voice is friendly and plain.</strong> Many of our customers had IT teams outside the US, so people came to RANI from many language backgrounds. I wanted the answers to be clear to all of them.</p>
     </div>
 
     <div class="ws-section" id="mockups">
@@ -271,7 +272,7 @@
       <p style="margin-top:2rem">The version matters too. The right steps for one version can be wrong for another, so RANI follows the same order every time:</p>
       <ol class="logic">
         <li><strong>Start with your version.</strong> RANI looks for an answer that fits it.</li>
-        <li><strong>Fall back to the most recent version.</strong> If nothing covers yours, RANI uses the most recent content that answers the question.</li>
+        <li><strong>Fall back to the most recent version.</strong> If nothing covers yours, RANI uses the most recent content that answers the question. The docs for a new version often covered only what had changed. If the 8.0 docs said nothing about remote executors, the 7.8 steps were probably still right, and our customers generally knew that.</li>
         <li><strong>Say which version the answer covers.</strong> You know if the steps fit your setup before you try them.</li>
       </ol>
     </div>
