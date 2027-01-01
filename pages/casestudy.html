@@ -246,7 +246,7 @@
       <h2 class="ws-heading">The Approach</h2>
       <p>First, I tried to improve the chatbots we had. They were too rigid, and they were never reliable enough. So I built a new one around one rule: every answer had to come from our docs and support articles.</p>
       <p>RANI uses <strong>RAG (retrieval-augmented generation)</strong>. It finds the right content first, then writes an answer from it. I built it with Python, Google Cloud, React, and the Zendesk API.</p>
-      <p><strong>RANI’s voice is friendly and plain.</strong> Many of our customers had IT teams outside the US, so people came to RANI from many language backgrounds. I wanted the answers to be clear to all of them.</p>
+      <p><strong>RANI’s voice is friendly and plain.</strong> Many of our customers had IT teams outside the US, so people came to RANI from many language backgrounds. I wanted the answers to be clear to all of them. I kept adjusting the prompt for tone, format, product names, and plain language.</p>
     </div>
 
     <div class="ws-section" id="mockups">
@@ -296,6 +296,8 @@
 
     <div class="ws-section">
       <h2 class="ws-heading">Decision 3: Say When the Docs Don’t Cover It</h2>
+      <p>This behavior changed as I worked on the prompt. I had to write it carefully so RANI stayed grounded in the docs and didn’t make things up.</p>
+      <p>Sometimes the docs had the answer, but the question didn’t match them closely enough. So I guided RANI to help people reframe the question and try again.</p>
       <p>When the docs didn’t cover a problem, RANI said so. It always gave you resources first, then suggested a support ticket.</p>
       <div class="mock-grid">
         <figure>
