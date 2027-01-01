@@ -227,7 +227,8 @@
 <div class="framing" style="grid-template-columns: 1fr">
   <div class="framing-block">
     <h2 class="framing-heading">My Role</h2>
-    <p>I owned RANI from start to finish. I made the case for it, wrote its prompt and voice, designed how it answers, built it, and tested it.</p>
+    <p>I led RANI from start to finish. I made the case for it, wrote its prompt and voice, designed how it answers, built it, and tested it.</p>
+    <p style="margin-top: 1rem">I didn’t do it alone. I worked with a technical writer and an automation engineer, and closely with our customer support team. A UI/UX specialist helped me think through the flow.</p>
   </div>
 </div>
 
@@ -251,23 +252,23 @@
     <div class="ws-section" id="mockups">
       <h2 class="ws-heading">Three Decisions That Shaped RANI</h2>
       <p>The recording at the top of this page shows the assistant that shipped. It doesn’t show RANI asking you to confirm your product and version. That happened once, when you first opened it on a product’s page. The mockups show that step, in a more polished design. I made them for this portfolio in 2026, with sample wording.</p>
-      <div class="mock-grid">
-        <figure class="wide side">
-          <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions: What is a remote executor, and How do I install RSRemote on Linux."></picture></a>
-          <figcaption><strong>Set expectations.</strong> The first screen says what RANI can help with and what it will ask before it answers.</figcaption>
-        </figure>
-      </div>
     </div>
 
     <div class="ws-section" id="version-check">
       <h2 class="ws-heading">Decision 1: Know Which Product You Mean</h2>
       <p>The hardest problem was <strong>disambiguation</strong>, or working out what a question is really about. One of our products at the time was called Insights. When someone asked about Insights, RANI would sometimes bring back the wrong results.</p>
-      <p>The question alone wasn’t enough, so I kept the products completely separate. Each one had its own assistant. If you asked about Express on a Pro page, RANI pointed you to Express instead of guessing. That stopped Pro answers from showing up for Actions questions.</p>
-      <p>I also used the page as a clue. If you opened RANI in the Pro 8.0 docs, it started with Pro 8.0 and asked you to confirm. It asked only once, unless you switched to a different version of the docs.</p>
+      <p>The question alone wasn’t enough, so I kept the products completely separate. Each one had its own assistant. I also used the page as a clue. If you opened RANI in the Pro 8.0 docs, it started with Pro 8.0 and asked you to confirm.</p>
       <div class="mock-grid">
         <figure class="wide side">
-          <a href="../images/rani-mockup-2-product-version.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-product-version.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI asking Which product and version do you use, with Actions Pro and version 8.0 selected."></picture></a>
-          <figcaption><strong>Start with a good guess, then check it.</strong> Actions Pro 8.0 is already selected because that’s the page you’re on. You can confirm it or change it.</figcaption>
+          <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open in the Actions Pro docs. It introduces itself, then asks: Are you using Actions Pro 8.0? Version 8.0 is already selected, with 8.1, 7.9, and 7.8 as other choices, and a Confirm button. A note says it won’t ask again unless you switch to a different version of the docs."></picture></a>
+          <figcaption><strong>Start with a good guess, then check it.</strong> Version 8.0 is already selected because those are the docs you have open. RANI asks only once, unless you switch to a different version.</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:2rem">If you asked about Express on a Pro page, RANI pointed you to Express instead of guessing. That stopped Pro answers from showing up for Actions questions.</p>
+      <div class="mock-grid">
+        <figure class="wide side">
+          <a href="../images/rani-mockup-2-other-product.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-other-product.png" width="1120" height="1620" loading="lazy" alt="Mockup of someone asking the Actions Pro assistant, How do I upgrade Actions Express? RANI says: That’s a question about Actions Express. I only answer from the Actions Pro docs, so you don’t get steps for the wrong product. The Actions Express docs have their own assistant. Ask your question there. A button goes to the Actions Express docs."></picture></a>
+          <figcaption><strong>Send people to the right place.</strong> RANI says why it won’t answer here, then gives you one clear next step.</figcaption>
         </figure>
       </div>
       <p style="margin-top:2rem">The version matters too. The right steps for one version can be wrong for another, so RANI follows the same order every time:</p>
