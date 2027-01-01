@@ -216,7 +216,7 @@
   </div>
   <div class="stat-cell">
     <div class="stat-number">27%→about 9%</div>
-    <div class="stat-label">Drop in fail rate, from thumbs up/down feedback</div>
+    <div class="stat-label">Drop in answers people marked as failed</div>
   </div>
   <div class="stat-cell">
     <div class="stat-number">92%</div>
@@ -249,7 +249,7 @@
 
     <div class="ws-section" id="mockups">
       <h2 class="ws-heading">Three Decisions That Shaped RANI</h2>
-      <p>The recording at the top of this page shows the assistant that shipped, in the green used for the Actions Pro docs. The mockups below use Resolve’s general blue. I made them for this portfolio in 2026, with sample wording.</p>
+      <p>The recording at the top of this page shows the assistant that shipped. The mockups below show the same decisions in a more polished design. I made them for this portfolio in 2026, with sample wording.</p>
       <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open. It introduces itself, says it will check the product and version first, and offers two sample questions: What is a remote executor, and How do I install RSRemote on Linux."></picture></a>
@@ -315,18 +315,20 @@
     <div class="ws-section">
       <h2 class="ws-heading">How I Tested It</h2>
       <p>I tested RANI at every phase with a set of questions that had known answers. An answer passed only if it was correct and complete. I also tried to break it before launch, to find edge cases and gaps in the prompt.</p>
-      <p>I kept testing after launch, because AI models change often. When people gave an answer a thumbs down, I tested that answer and used what I learned to improve RANI.</p>
+      <p>I kept testing after launch. When people gave an answer a thumbs down, I tested that answer and used what I learned to improve RANI.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">The Outcome</h2>
-      <p>Failed answers dropped from 27% with the old chatbot to about 9%, based on people’s thumbs up and down votes. Support escalations fell 30% across all four product lines. An escalation is a support ticket filed because the chatbot alone didn’t resolve the question. Chatbot usage nearly doubled.</p>
+      <p>The share of answers people marked as failed dropped from 27% with the old chatbot to about 9% with RANI. Support escalations fell 30% across all four product lines. An escalation is a support ticket filed because the chatbot alone didn’t resolve the question. Chatbot usage nearly doubled.</p>
       <p>The support team also told us they found information faster and got better answers.</p>
     </div>
 
     <div class="ws-section">
       <h2 class="ws-heading">What I’d Do Differently</h2>
-      <p>I ran my test questions by hand. Today, I’d automate them and run them on a regular schedule, so a model change can’t quietly make the answers worse.</p>
+      <p><strong>Learn from the good answers too.</strong> I saved the answers people gave a thumbs down, so I could check them. I’d also save the thumbs up answers and use them as examples to fine-tune the model. They show what a good answer looks like.</p>
+      <p><strong>Automate the tests.</strong> I ran my test questions by hand. I’d run them automatically on a regular schedule, because AI models change often.</p>
+      <p><strong>Polish the interface.</strong> I put function ahead of polish to get RANI working. I’d make the answers easier to read, and the mockups on this page show where I’d take the design.</p>
     </div>
 
     <div class="ws-closing">A good AI answer starts with good content.</div>
