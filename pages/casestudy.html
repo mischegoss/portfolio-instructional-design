@@ -160,6 +160,8 @@
   .mock-grid .side { display: grid; grid-template-columns: subgrid; align-items: center; }
   .mock-grid a { display: block; border: 1px solid #d4dae5; }
   .mock-grid img { display: block; width: 100%; height: auto; }
+  .mock-note { padding: 1rem 1.25rem; background: #eef3fc; border: 1px solid #b9cdf0; }
+  .mock-credit { display: block; margin-top: 0.4rem; color: #4a5264; }
   .mock-grid figcaption { margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: #2a2f3d; }
   @media (max-width: 960px) { .mock-grid { grid-template-columns: minmax(0, 560px); justify-content: center; } .mock-grid .side { display: block; } }
   @media (max-width: 400px) { .stat-bar { grid-template-columns: 1fr; } }
@@ -251,7 +253,8 @@
 
     <div class="ws-section" id="mockups">
       <h2 class="ws-heading">Three Decisions That Shaped RANI</h2>
-      <p>The recording at the top of this page shows the assistant that shipped. It doesn’t show RANI asking you to confirm your product and version. That happened once, when you first opened it on a product’s page. The mockups show that step, in a more polished design. I made them for this portfolio in 2026, with sample wording.</p>
+      <p>The recording at the top of this page shows the assistant that shipped. It doesn’t show RANI asking you to confirm your product and version. That happened once, when you first opened it on a product’s page. The mockups show that step.</p>
+      <p class="mock-note"><strong>The mockups on this page are recreated for this portfolio.</strong> They aren’t screenshots of the original. I made them in 2026, with sample wording and a more polished design.</p>
     </div>
 
     <div class="ws-section" id="version-check">
@@ -261,14 +264,14 @@
       <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-1-first-open.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-1-phone.png"><img src="../images/rani-mockup-1-first-open.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI on first open in the Actions Pro docs. It introduces itself, then asks: Are you using Actions Pro 8.0? Version 8.0 is already selected, with 8.1, 7.9, and 7.8 as other choices, and a Confirm button. A note says it won’t ask again unless you switch to a different version of the docs."></picture></a>
-          <figcaption><strong>Start with a good guess, then check it.</strong> Version 8.0 is already selected because those are the docs you have open. RANI asks only once, unless you switch to a different version.</figcaption>
+          <figcaption><strong>Start with a good guess, then check it.</strong> Version 8.0 is already selected because those are the docs you have open. RANI asks only once, unless you switch to a different version. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
       </div>
       <p style="margin-top:2rem">If you asked about Actions Express on a Pro page, RANI pointed you to the Actions Express docs instead of guessing. That stopped Pro answers from showing up for Actions questions.</p>
       <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-2-other-product.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-2-phone.png"><img src="../images/rani-mockup-2-other-product.png" width="1120" height="1620" loading="lazy" alt="Mockup of someone asking the Actions Pro assistant, How do I upgrade Actions Express? RANI says: That’s a question about Actions Express. I only answer from the Actions Pro docs, so you don’t get steps for the wrong product. The Actions Express docs have their own assistant. Ask your question there. A button goes to the Actions Express docs."></picture></a>
-          <figcaption><strong>Send people to the right place.</strong> RANI says why it won’t answer here, then gives you one clear next step.</figcaption>
+          <figcaption><strong>Send people to the right place.</strong> RANI says why it won’t answer here, then gives you one clear next step. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
       </div>
       <p style="margin-top:2rem">The version matters too. The right steps for one version can be wrong for another, so RANI follows the same order every time:</p>
@@ -285,11 +288,11 @@
       <div class="mock-grid">
         <figure class="wide side">
           <a href="../images/rani-mockup-3-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-3-phone.png"><img src="../images/rani-mockup-3-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a RANI answer about remote executors, with two numbered sources and an offer to search the support articles."></picture></a>
-          <figcaption><strong>Lead people to the docs.</strong> The numbers in the answer match the links below it, so you can go straight to the right page.</figcaption>
+          <figcaption><strong>Lead people to the docs.</strong> The numbers in the answer match the links below it, so you can go straight to the right page. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
         <figure class="wide">
           <a href="../images/rani-mockup-4-expanded.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-4-phone.png"><img src="../images/rani-mockup-4-expanded.png" width="2400" height="1860" loading="lazy" alt="Mockup of the RANI panel expanded. The answer has a table of requirements beside numbered install steps with commands."></picture></a>
-          <figcaption><strong>Give long answers room.</strong> The panel expanded both across and down, so a complex answer had more room and you didn’t have to leave the page. It was one of the features people praised most.</figcaption>
+          <figcaption><strong>Give long answers room.</strong> The panel expanded both across and down, so a complex answer had more room and you didn’t have to leave the page. It was one of the features people praised most. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -302,11 +305,11 @@
       <div class="mock-grid">
         <figure>
           <a href="../images/rani-mockup-5-no-answer.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-5-phone.png"><img src="../images/rani-mockup-5-no-answer.png" width="1120" height="1620" loading="lazy" alt="Mockup of a reader who says the remote executor is stalled and won’t connect. RANI says: The Actions Pro docs don’t cover this exact problem. Try these resources. It links RSRemote Standalone Installation, RSRemote Troubleshooting, and Common Issues and Log Collection, with a line on what each is for. Then it says: Still stuck? Open a ticket and attach the logs. A button opens a support ticket."></picture></a>
-          <figcaption><strong>Be honest, then be useful.</strong> RANI says what’s missing and what each page can help with. Questions were also collected and sent to support once a week.</figcaption>
+          <figcaption><strong>Be honest, then be useful.</strong> RANI says what’s missing and what each page can help with. Questions were also collected and sent to support once a week. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
         <figure>
           <a href="../images/rani-mockup-6-feedback.png"><picture><source media="(max-width: 600px)" srcset="../images/rani-mockup-6-phone.png"><img src="../images/rani-mockup-6-feedback.png" width="1120" height="1620" loading="lazy" alt="Mockup of RANI after a down vote. It thanks the reader and offers a support ticket."></picture></a>
-          <figcaption><strong>Follow a down vote with help.</strong> The sources stay in view. RANI thanks you and suggests a support ticket, with no extra questions.</figcaption>
+          <figcaption><strong>Follow a down vote with help.</strong> The sources stay in view. RANI thanks you and suggests a support ticket, with no extra questions. <span class="mock-credit">Mockup recreated for this portfolio.</span></figcaption>
         </figure>
       </div>
     </div>
