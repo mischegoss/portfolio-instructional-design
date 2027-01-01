@@ -137,6 +137,9 @@
   a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3f7df0; outline-offset: 3px; }
   #demo-modal { margin: auto; border: 0; max-width: 480px; width: calc(100% - 3rem); padding: 2rem; background: #fff; }
   #demo-modal::backdrop { background: rgba(0,0,0,0.7); }
+  .framing { grid-template-columns: 1fr; gap: 1.75rem; max-width: 720px; margin-left: auto; margin-right: auto; padding-left: 2rem; padding-right: 2rem; }
+  .framing a { color: #4ecfa0; }
+  .decision-list a { color: #0b7350; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -181,6 +184,7 @@
   <div class="framing-block">
     <h2 class="framing-heading">My Role</h2>
     <p>I designed and built this module, including the instructional design and the interactive assessment, and I integrated the AI assistant.</p>
+    <p style="margin-top:0.9rem">It runs in a custom learning management system (LMS), which I built as part of <a href="https://tamarauber.com/docs-site.html">the documentation sites</a> I launched at Resolve.</p>
   </div>
   <div class="framing-block">
     <h2 class="framing-heading">The Design Challenge</h2>
@@ -200,7 +204,7 @@
       <li><strong>Start small.</strong> The steps are Choose, Define Success, Measure, and Celebrate. The goal is one automation that works. It builds trust, and the team can do it again.</li>
       <li><strong>Decide what success looks like first.</strong> Learners set a goal they can measure at the start. They know when they’re done, and they have results to share with their leaders.</li>
       <li><strong>A form that does some of the work.</strong> It guides learners step by step. They can save it as a PDF and share it with the people who make decisions.</li>
-      <li><strong>Help on the page.</strong> RANI, the AI assistant, is inside the module, so learners can ask a question without leaving.</li>
+      <li><strong>Help on the page.</strong> <a href="casestudy.html">RANI</a>, the AI assistant I built, is inside the module, so learners can ask a question without leaving.</li>
     </ul>
 
     <h2 class="ws-heading">Measuring Success</h2>
